@@ -35,6 +35,7 @@ final class Dados {
         String efeito;
         String nota;     // S, A, B, C ou vazio quando não há base para dar nota
         String foto;
+        boolean geral;   // serve em qualquer comp
 
         /** Primeira letra, sem acento, para achar rápido na lista. */
         char letra() {
@@ -193,10 +194,15 @@ final class Dados {
         Collections.sort(lista, new Comparator<Augment>() {
             @Override
             public int compare(Augment a, Augment b) {
-                return peso(a.nota) - peso(b.nota); // empate mantém a ordem alfabética do arquivo
+                return ordem(a) - ordem(b); // empate mantém a ordem alfabética do arquivo
             }
         });
         return lista;
+    }
+
+    /** Os gerais ficam no meio: não são piores, só não dá para compará-los com os outros. */
+    private static int ordem(Augment a) {
+        return a.nota.isEmpty() && a.geral ? 5 : 2 * peso(a.nota);
     }
 
     static int peso(String nota) {
@@ -224,6 +230,7 @@ final class Dados {
             a.raridade = o.optString("raridade", "");
             a.efeito = o.optString("efeito", "");
             a.nota = o.optString("nota", "");
+            a.geral = o.optBoolean("geral");
             a.foto = d.foto("tft-augment", o.optString("foto", ""));
             d.augments.put(a.id, a);
         }

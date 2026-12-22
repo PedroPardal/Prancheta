@@ -307,13 +307,17 @@ def resumir(chave, times, nomes, linha_de_frente):
     exemplo = {}
     itens = collections.defaultdict(collections.Counter)
     traits = collections.Counter()
+    tamanho = collections.Counter()
     for t in times:
         for ident, u in {u["character_id"]: u for u in t["units"]}.items():
             presenca[ident] += 1
             estrelas[ident] += u.get("tier", 1) >= 3
             exemplo[ident] = u
             itens[ident].update(itens_de(u))
-        traits.update(x["name"] for x in t.get("traits", []) if x.get("tier_current", 0) > 0)
+        for x in t.get("traits", []):
+            if x.get("tier_current", 0) > 0:
+                traits[x["name"]] += 1
+                tamanho[x["name"]] += x.get("num_units", 0)
 
     nivel = round(sum(t.get("level", 8) for t in times) / n)
     base = [i for i, _ in presenca.most_common(max(7, min(nivel, 9)))]
@@ -358,7 +362,9 @@ def resumir(chave, times, nomes, linha_de_frente):
         "itens": listas, "componentes": [], "dicas": [],
         # o que as regras de augments olham
         "perfil": {"estilo": estilo, "dano": dano, "custo": custo,
-                   "traits": sorted(t.lower() for t, q in traits.items() if q / n >= 0.6),
+                   # trait que só aparece de carona, com um ou dois campeões, não conta
+                   "traits": sorted(t.lower() for t, q in traits.items()
+                                    if q / n >= 0.6 and (tamanho[t] / q >= 2.9 or t == trait)),
                    "itens": sorted({i for u in base for i in map(curto, dict(itens[u].most_common(3)))}),
                    "campeoes": sorted(limpo(i) for i in base)},
     }
@@ -426,20 +432,26 @@ def regra_automatica(ident, texto, nomes):
     if itens:
         regra["itens"] = sorted(itens)
     baixo = texto.lower()
-    if re.search(r"atualizaç|duplicador|cópias? de", baixo):
+    if re.search(r"atualizaç|duplicador|cópias? (de|dele)", baixo):
         regra["estilo"] = "reroll"
-    elif re.search(r"\bxp\b|experiência|nível (8|9|10)", baixo):
+    elif re.search(r"\bexp\b|nível (8|9|10)", baixo):
         regra["estilo"] = ["fast8", "fast9"]
     custo = re.search(r"custo (\d)", baixo)
     if custo:
         regra["custo"] = int(custo[1])
-    ad = bool(re.search(r"dano de ataque|espada g\.p\.c|arco recurvo", baixo))
-    ap = bool(re.search(r"poder de habilidade|bastão desnecess|lágrima da deusa", baixo))
+    ad = bool(re.search(r"dano de ataque|espadas? g\.p\.c|arcos? recurvo", baixo))
+    ap = bool(re.search(r"poder de habilidade|bast(ão|ões) desnecess|lágrimas? da deusa|regeneração de mana", baixo))
     if ad != ap:
         regra["dano"] = "ad" if ad else "ap"
-    if not regra:
-        regra["geral"] = 1 if re.search(r"ouro|componente|bigorna|emblema", baixo) else 0
     return regra
+
+
+ESPECIFICOS = ("trait", "campeoes", "estilo", "dano", "custo", "itens")
+
+
+def generico(regra):
+    """Serve em qualquer comp. As regras não têm como dizer se é forte, então fica sem nota."""
+    return not any(regra.get(c) for c in ESPECIFICOS)
 
 
 def completar_augments(curadoria, nomes, versao):
@@ -489,7 +501,7 @@ def recomendar(comp, curadoria, nomes):
     fora = set(ajuste.get("tirar", []))
     achados = {}
     for ident, regra in curadoria["augments"].items():
-        p = pontos(regra, perfil)
+        p = None if generico(regra) else pontos(regra, perfil)
         if p is not None and p >= 2 and ident not in fora:
             achados[ident] = p
     for ident in ajuste.get("incluir", []):
@@ -524,16 +536,26 @@ def recomendar(comp, curadoria, nomes):
 
 
 def notas_dos_augments(comps, curadoria):
-    """Nota pelo peso das comps que usam o augment. Uma "nota" escrita na curadoria vence."""
-    peso = collections.Counter()
-    for c in comps:
-        for a in c["augments"]:
-            peso[a["id"]] += {"S": 3, "A": 2, "B": 1}.get(c["nota"], 0.5) * (2 if a.get("prioridade") else 1)
-    ordem = [i for i, _ in peso.most_common()]
+    """Encaixe com as comps fortes, comparado só com augments da mesma raridade, que é como o jogo oferece.
+
+    Vale metade pelas três comps em que ele encaixa melhor e metade por servir em muitas.
+    Uma "nota" escrita na curadoria vence.
+    """
+    forca = {"S": 1.0, "A": 0.8, "B": 0.6}
+    por_raridade = collections.defaultdict(dict)
+    for ident, regra in curadoria["augments"].items():
+        if generico(regra):
+            continue
+        valores = sorted((forca.get(c["nota"], 0.4) * min(p, 6) for c in comps
+                          if (p := pontos(regra, c["perfil"])) is not None and p >= 2), reverse=True)
+        if valores:
+            por_raridade[regra["raridade"]][ident] = sum(valores[:3]) / 3 + 2 * sum(valores) / len(comps)
     notas = {}
-    for pos, ident in enumerate(ordem):
-        f = pos / max(1, len(ordem))
-        notas[ident] = "S" if f < 0.15 else "A" if f < 0.5 else "B" if f < 0.8 else "C"
+    for grupo in por_raridade.values():
+        ordem = sorted(grupo, key=lambda i: (-grupo[i], i))
+        for pos, ident in enumerate(ordem):
+            f = pos / len(ordem)
+            notas[ident] = "S" if f < 0.12 else "A" if f < 0.4 else "B" if f < 0.75 else "C"
     for ident, regra in curadoria["augments"].items():
         if regra.get("nota"):
             notas[ident] = regra["nota"]
@@ -571,7 +593,7 @@ def main():
         recomendar(c, curadoria, nomes)
     notas = notas_dos_augments(comps, curadoria)
     catalogo = [{"id": ident, "nome": regra["nome"], "raridade": regra["raridade"], "foto": regra["foto"],
-                 "nota": notas.get(ident, ""), "efeito": regra.get("efeito", "")}
+                 "nota": notas.get(ident, ""), "geral": generico(regra), "efeito": regra.get("efeito", "")}
                 for ident, regra in curadoria["augments"].items()]
     catalogo.sort(key=lambda a: sem_acento(a["nome"]))
     meta.update({"imagens": f"https://ddragon.leagueoflegends.com/cdn/{versao}/img", "augments": catalogo})
@@ -581,7 +603,7 @@ def main():
     temp.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     temp.replace(saida)
     print(f"{meta['partidas']} partidas, {len(comps)} comps, {len(catalogo)} augments "
-          f"({sum(bool(a['nota']) for a in catalogo)} com nota) em {saida}")
+          f"({sum(bool(a['nota']) for a in catalogo)} com nota, {sum(a['geral'] for a in catalogo)} gerais) em {saida}")
 
 
 def coletar(op, curadoria, nomes):

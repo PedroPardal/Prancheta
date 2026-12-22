@@ -32,7 +32,6 @@ final class PainelView extends LinearLayout {
     private static final int ITENS = 2;
 
     private static final int COMPARAR = 3; // o jogo oferece três augments por vez
-    private static final int MINIATURAS = 6;
 
     private static final String[] RARIDADES = {"", "prata", "ouro", "prismatico"};
     private static final String[] ORDENS = {Dados.POR_TOP1, Dados.POR_TOP4, Dados.POR_MEDIA};
@@ -549,6 +548,7 @@ final class PainelView extends LinearLayout {
         }
         rolagem.setVisibility(GONE);
         lista.setVisibility(VISIBLE);
+        if (lista.getFooterViewsCount() == 0) lista.addFooterView(explicacao(), null, false);
         lista.setAdapter(new BaseAdapter() {
             @Override
             public int getCount() {
@@ -601,7 +601,8 @@ final class PainelView extends LinearLayout {
                 desenhar();
             }
         });
-        corpo.addView(outra, comMargem(0));
+        corpo.addView(outra, comMargem(10));
+        corpo.addView(explicacao());
     }
 
     private View cartao(final Dados.Augment a) {
@@ -617,7 +618,7 @@ final class PainelView extends LinearLayout {
         cima.addView(RetratoView.de(c, a, 40));
         LayoutParams pn = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
         pn.leftMargin = Ui.dp(c, 6);
-        cima.addView(selo(a.nota, 32), pn);
+        cima.addView(selo(a, 32), pn);
         cartao.addView(cima, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
 
         TextView nome = Ui.texto(c, a.nome, 14, Ui.GIZ);
@@ -627,7 +628,8 @@ final class PainelView extends LinearLayout {
         cartao.addView(nome);
 
         List<Dados.Comp> comps = dados.compsDoAugment(a.id);
-        TextView quantas = Ui.texto(c, comps.isEmpty() ? "Sem comp indicada"
+        TextView quantas = Ui.texto(c, a.geral ? "Serve em qualquer comp"
+                : comps.isEmpty() ? "Sem comp indicada"
                 : comps.size() == 1 ? "Encaixa em 1 comp" : "Encaixa em " + comps.size() + " comps", 12, Ui.GIZ_FRACO);
         quantas.setGravity(Gravity.CENTER);
         cartao.addView(quantas);
@@ -662,19 +664,36 @@ final class PainelView extends LinearLayout {
         return mini;
     }
 
-    private TextView selo(String nota, int ladoDp) {
-        TextView t = Ui.quadradoNota(getContext(), nota.isEmpty() ? "?" : nota, ladoDp);
-        t.setContentDescription(nota.isEmpty() ? "Sem nota" : "Nota " + nota);
+    private TextView selo(Dados.Augment a, int ladoDp) {
+        if (a.nota.isEmpty() && a.geral) {
+            Context c = getContext();
+            TextView t = Ui.texto(c, "Geral", 12, Ui.GIZ);
+            t.setTypeface(Ui.TITULO);
+            t.setGravity(Gravity.CENTER);
+            t.setPadding(Ui.dp(c, 6), 0, Ui.dp(c, 6), 0);
+            t.setHeight(Ui.dp(c, ladoDp));
+            t.setBackground(Ui.contorno(c, Ui.LOUSA_ALTA, Ui.GIZ_FRACO, 6));
+            return t;
+        }
+        TextView t = Ui.quadradoNota(getContext(), a.nota.isEmpty() ? "?" : a.nota, ladoDp);
+        t.setContentDescription(a.nota.isEmpty() ? "Sem nota" : "Nota " + a.nota);
         return t;
+    }
+
+    private View explicacao() {
+        return Ui.texto(getContext(), "A nota mede o encaixe com as comps fortes, não a taxa de vitória. "
+                + "Geral quer dizer que serve em qualquer comp.", 12, Ui.GIZ_FRACO);
     }
 
     private View linhaAugment(Dados.Augment a, boolean prioridade, List<Dados.Comp> comps) {
         Context c = getContext();
-        LinearLayout linha = new LinearLayout(c);
-        linha.setBackground(comps != null && comparados.contains(a)
+        LinearLayout cartao = new LinearLayout(c);
+        cartao.setOrientation(VERTICAL);
+        cartao.setBackground(comps != null && comparados.contains(a)
                 ? Ui.contorno(c, Ui.LOUSA_ALTA, Ui.AMARELO, 8)
                 : Ui.caixa(c, Ui.LOUSA_ALTA, 8));
-        linha.setPadding(Ui.dp(c, 10), Ui.dp(c, 9), Ui.dp(c, 10), Ui.dp(c, 9));
+        cartao.setPadding(Ui.dp(c, 10), Ui.dp(c, 9), Ui.dp(c, 10), Ui.dp(c, 9));
+        LinearLayout linha = new LinearLayout(c);
         linha.addView(RetratoView.de(c, a, 44));
 
         LinearLayout textos = new LinearLayout(c);
@@ -692,19 +711,21 @@ final class PainelView extends LinearLayout {
             ef.setPadding(0, Ui.dp(c, 2), 0, 0);
             textos.addView(ef);
         }
-        if (comps != null && !comps.isEmpty()) {
-            Ui.Fluxo minis = new Ui.Fluxo(c, 8);
-            for (Dados.Comp comp : melhores(comps, MINIATURAS)) minis.addView(miniatura(comp));
-            LayoutParams pm = comMargem(0);
-            pm.topMargin = Ui.dp(c, 3);
-            textos.addView(minis, pm);
-        }
         LayoutParams p = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
         p.setMargins(Ui.dp(c, 10), 0, Ui.dp(c, 8), 0);
         linha.addView(textos, p);
-        linha.addView(selo(a.nota, 30));
-        linha.setLayoutParams(comMargem(6));
-        return linha;
+        linha.addView(selo(a, 30));
+        cartao.addView(linha);
+        if (comps != null && !comps.isEmpty()) {
+            // por cima do jogo o espaço é curto: uma fileira só
+            Ui.Fluxo minis = new Ui.Fluxo(c, 8);
+            for (Dados.Comp comp : melhores(comps, aoFechar != null ? 3 : 6)) minis.addView(miniatura(comp));
+            LayoutParams pm = comMargem(0);
+            pm.topMargin = Ui.dp(c, 2);
+            cartao.addView(minis, pm);
+        }
+        cartao.setLayoutParams(comMargem(6));
+        return cartao;
     }
 
     private View secao(String nome) {
