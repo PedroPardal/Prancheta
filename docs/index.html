@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prancheta: comps e augments de TFT no Android</title>
+<meta name="description" content="Bolha flutuante para Android com comps, tabuleiro, itens e augments de Teamfight Tactics.">
+<style>
+:root{--lousa:#13201B;--alta:#1D2E27;--linha:#30473C;--giz:#F3EEDF;--fraco:#AEBDB3;--amarelo:#F5C84B;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--lousa);color:var(--giz);font:17px/1.55 system-ui,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:40px 16px 56px}
+h1,h2,h3{font-family:"Roboto Condensed","Arial Narrow",system-ui,sans-serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,8vw,52px);margin:18px 0 10px}
+h2{font-size:26px;margin:44px 0 12px}
+p,li{max-width:62ch}
+ul{padding-left:20px}
+a{color:var(--amarelo)}
+.botao{display:inline-block;background:var(--amarelo);color:var(--lousa);font-weight:600;text-decoration:none;padding:13px 20px;border-radius:10px;margin-top:8px}
+.botao:focus-visible,a:focus-visible{outline:3px solid var(--giz);outline-offset:3px}
+.fraco{color:var(--fraco);font-size:15px}
+.comp{background:var(--alta);border-radius:10px;padding:14px;margin:0 0 10px}
+.comp h3{margin:0 0 4px;font-size:20px}
+.numeros{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 10px;font-size:15px;color:var(--fraco);font-variant-numeric:tabular-nums}
+.numeros b{color:var(--giz);font-weight:600}
+.time{display:flex;flex-wrap:wrap;gap:5px}
+.time img{width:42px;height:42px;border-radius:6px;border:2px solid var(--linha);background:var(--lousa)}
+footer{margin-top:48px;border-top:1px solid var(--linha);padding-top:18px}
+</style>
+</head>
+<body>
+<main>
+<svg width="64" height="64" viewBox="18 18 72 72" aria-hidden="true"><rect x="18" y="18" width="72" height="72" rx="14" fill="#1D2E27"/><g stroke-width="3" stroke-linejoin="round"><g fill="none" stroke="#F3EEDF"><path d="M40.16,27.97 L51.85,34.72 L51.85,48.22 L40.16,54.97 L28.47,48.22 L28.47,34.72 Z"/><path d="M54,52.05 L65.69,58.8 L65.69,72.3 L54,79.05 L42.31,72.3 L42.31,58.8 Z"/></g><path fill="#F5C84B" stroke="#F5C84B" d="M67.84,27.97 L79.53,34.72 L79.53,48.22 L67.84,54.97 L56.15,48.22 L56.15,34.72 Z"/></g></svg>
+<h1>Prancheta</h1>
+<p>Uma bolha no celular com as comps de Teamfight Tactics. Você escolhe a comp e vê o tabuleiro, os itens e os augments dela sem sair do jogo.</p>
+<a class="botao" href="https://github.com/PedroPardal/Prancheta/releases/download/teste/Prancheta-teste.apk">Baixar a versão de teste para Android</a>
+<p class="fraco">Gratuito. Precisa do Android 8 ou mais novo.</p>
+
+<section id="ao-vivo" hidden>
+<h2>Melhores comps agora</h2>
+<p class="fraco" id="base"></p>
+<div id="comps"></div>
+</section>
+
+<h2>Como funciona</h2>
+<ul>
+<li>As comps saem de partidas ranqueadas da API oficial da Riot, com taxa de Top 1, Top 4 e colocação média.</li>
+<li>Dá para ordenar por qualquer um dos três e fixar uma comp antes da partida.</li>
+<li>Nomes, fotos e ícones vêm da Data Dragon, da Riot.</li>
+</ul>
+
+<h2>O que o app não faz</h2>
+<ul>
+<li>Não lê a tela, a memória nem o estado da partida.</li>
+<li>Não acompanha adversários e não identifica jogadores.</li>
+<li>Não diz qual jogada fazer. São dados fixos, já disponíveis antes de a partida começar, e quem escolhe é o jogador.</li>
+</ul>
+
+<h2>Privacidade</h2>
+<p>O app não pede login, não coleta dados pessoais e não tem anúncios nem rastreadores. Ele só baixa o arquivo de comps deste projeto, no GitHub, e as imagens do servidor da Riot. A comp fixada e a ordem escolhida ficam guardadas apenas no seu celular.</p>
+
+<h2 lang="en">For Riot reviewers</h2>
+<p lang="en">Prancheta is a free Android companion for TFT players in Brazil. A floating bubble opens a static reference panel: comps with first-place rate, top 4 rate and average placement, a suggested board, items and augments. The player picks the comp. The app does not read the screen, game memory or match state, does not track opponents, and does not react to anything happening in the match.</p>
+<p lang="en">A scheduled job uses TFT-LEAGUE-V1 and TFT-MATCH-V1 to aggregate Challenger, Grandmaster and Master ranked games. Only aggregates are published; no player identifiers are stored or shown. Augment suggestions come from our own rules, not from win rates. The API key is kept as an encrypted secret and never ships in the app. Source code: <a href="https://github.com/PedroPardal/Prancheta">github.com/PedroPardal/Prancheta</a>.</p>
+
+<footer class="fraco">
+<p lang="en">Prancheta isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+</footer>
+</main>
+<script>
+fetch("https://raw.githubusercontent.com/PedroPardal/Prancheta/main/dados/meta.json").then(r=>r.json()).then(m=>{
+  const n=(v,c)=>v.toLocaleString("pt-BR",{minimumFractionDigits:c,maximumFractionDigits:c});
+  document.getElementById("base").textContent=`Set ${m.set}, ${m.partidas.toLocaleString("pt-BR")} partidas ranqueadas, dados de ${m.atualizado.split("-").reverse().join("/")}.`;
+  const casa=document.getElementById("comps");
+  for(const c of m.comps.slice(0,5)){
+    const d=document.createElement("div");d.className="comp";
+    const h=document.createElement("h3");h.textContent=c.nome;
+    const s=document.createElement("p");s.className="numeros";
+    for(const [rotulo,valor] of [["Top 1",n(c.top1,1)+"%"],["Top 4",n(c.top4,1)+"%"],["Média",n(c.media,2)],["Times",c.partidas]]){
+      const e=document.createElement("span"),b=document.createElement("b");b.textContent=valor;e.append(rotulo+" ",b);s.append(e);}
+    const t=document.createElement("div");t.className="time";
+    for(const u of c.time){const i=document.createElement("img");i.src=`${m.imagens}/tft-champion/${encodeURIComponent(u.foto)}`;i.alt=u.nome;i.title=u.nome;i.loading="lazy";t.append(i);}
+    d.append(h,s,t);casa.append(d);
+  }
+  document.getElementById("ao-vivo").hidden=false;
+}).catch(()=>{});
+</script>
+</body>
+</html>
