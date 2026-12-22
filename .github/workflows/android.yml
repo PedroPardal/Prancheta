@@ -45,6 +45,10 @@ jobs:
             echo "::warning::Ainda não há dados: rode Coletar dados. O app vai compilar vazio, só para conferir o código."
           fi
 
+      - name: Conferir se as fotos abrem
+        if: steps.dados.outputs.tem == 'sim'
+        run: python3 coletor/conferir_fotos.py
+
       - name: APK de teste
         run: gradle :app:assembleDebug --stacktrace
       - uses: actions/upload-artifact@v5
