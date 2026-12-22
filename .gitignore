@@ -1,6 +1,7 @@
 .gradle/
 build/
 *.jks
+!app/teste.jks
 *.keystore
 local.properties
 __pycache__/

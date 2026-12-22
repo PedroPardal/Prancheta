@@ -11,12 +11,14 @@ Só usa a biblioteca padrão do Python 3.9+.
 """
 import argparse
 import collections
+import concurrent.futures
 import datetime
 import json
 import os
 import pathlib
 import re
 import sys
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -46,6 +48,11 @@ def curto(ident):
     return re.split(r"_", ident)[-1]
 
 
+def limpo(ident):
+    """DA_KSante19, TFT19_KSante e KSante19 viram ksante, para casar ids de fontes diferentes."""
+    return re.sub(r"^(da|tft\d*)_|item_|component_|\d+|_", "", ident.lower())
+
+
 def sem_acento(s):
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
@@ -59,6 +66,7 @@ class Riot:
     def __init__(self, chave):
         self.chave = chave
         self.usos = collections.defaultdict(collections.deque)
+        self.travas = collections.defaultdict(threading.Lock)
 
     def _esperar(self, host):
         fila = self.usos[host]
@@ -79,7 +87,8 @@ class Riot:
         if filtros:
             url += "?" + urllib.parse.urlencode(filtros)
         for tentativa in range(5):
-            self._esperar(host)
+            with self.travas[host]:
+                self._esperar(host)
             try:
                 req = urllib.request.Request(url, headers={"X-Riot-Token": self.chave})
                 with urllib.request.urlopen(req, timeout=20) as r:
@@ -110,12 +119,18 @@ def nomes_oficiais():
     tabela = {}
     for tipo in ("champion", "item", "trait", "augments"):
         bruto = ddragon(f"/cdn/{versao}/data/pt_BR/tft-{tipo}.json")["data"]
-        tabela[tipo] = {v["id"].lower(): v for v in bruto.values()}
+        # o id exato vem por último, para vencer quando dois ids ficam iguais depois de limpos
+        tabela[tipo] = {limpo(v["id"]): v for v in bruto.values()}
+        tabela[tipo].update({v["id"].lower(): v for v in bruto.values()})
     return versao, tabela
 
 
+def achar(tipo, ident, nomes):
+    return nomes[tipo].get(ident.lower()) or nomes[tipo].get(limpo(ident)) or {}
+
+
 def foto_de(tipo, ident, nomes):
-    imagem = nomes[tipo].get(ident.lower(), {}).get("image", {})
+    imagem = achar(tipo, ident, nomes).get("image", {})
     return imagem.get("icon") or imagem.get("full") or ""  # icon é o retrato; full, a arte inteira
 
 
@@ -127,8 +142,8 @@ def item_pronto(ident, nomes):
 
 def baixar_partidas(riot, regioes, jogadores, por_jogador, dias):
     desde = int(time.time()) - dias * 86400
-    partidas = {}
-    for regiao in regioes:
+    def da_regiao(regiao):
+        partidas = {}
         cluster = REGIAO[regiao]
         puuids = []
         for liga in ("challenger", "grandmaster", "master"):
@@ -146,8 +161,15 @@ def baixar_partidas(riot, regioes, jogadores, por_jogador, dias):
                 m = riot.pedir(cluster, f"/tft/match/v1/matches/{mid}")
                 if m:
                     partidas[mid] = m["info"]
-        print(f"{regiao}: {len(partidas)} partidas até agora", file=sys.stderr)
-    return list(partidas.values())
+        print(f"{regiao}: {len(partidas)} partidas", file=sys.stderr)
+        return partidas
+
+    # o limite da Riot é por servidor, então as regiões podem baixar ao mesmo tempo
+    todas = {}
+    with concurrent.futures.ThreadPoolExecutor(len(regioes)) as fila:
+        for partidas in fila.map(da_regiao, regioes):
+            todas.update(partidas)
+    return list(todas.values())
 
 
 def so_do_patch_atual(partidas):
@@ -197,9 +219,9 @@ def agrupar(partidas):
 def tabuleiro(base, carry, itens, linha_de_frente):
     """Sugere as casas pela função de cada um: a API da Riot não informa a posição das unidades."""
     frente = [i for i in base if i != carry and (
-        curto(i) in linha_de_frente or any(curto(x) in TANQUE for x, _ in itens[i].most_common(2)))]
+        limpo(i) in linha_de_frente or any(curto(x) in TANQUE for x, _ in itens[i].most_common(2)))]
     tras = [i for i in base if i != carry and i not in frente]
-    casas = {carry: (0 if curto(carry) in linha_de_frente else 3, 6)}
+    casas = {carry: (0 if limpo(carry) in linha_de_frente else 3, 6)}
     livres_frente = [(0, c) for c in (3, 2, 4, 1, 5, 0)] + [(1, c) for c in (3, 2, 4)]
     livres_tras = [(3, c) for c in (5, 4, 0, 1, 3, 2)] + [(2, c) for c in (6, 0, 5)]
     casas.update(zip(frente, livres_frente))
@@ -212,14 +234,14 @@ def nota(media):
 
 
 def custo_de(ident, nomes, unidade=None):
-    c = nomes["champion"].get(ident.lower(), {}).get("tier")
+    c = achar("champion", ident, nomes).get("cost") or achar("champion", ident, nomes).get("tier")
     if c:
         return int(c)
     return {0: 1, 1: 2, 2: 3, 4: 4, 6: 5}.get((unidade or {}).get("rarity"), 0)
 
 
 def nome_de(tipo, ident, nomes):
-    achado = nomes[tipo].get(ident.lower())
+    achado = achar(tipo, ident, nomes)
     return achado["name"] if achado else re.sub(r"(?<=[a-z])(?=[A-Z])", " ", curto(ident))
 
 
@@ -404,7 +426,7 @@ def main():
     if not grupos:
         sys.exit(f"Só {len(partidas)} partidas do patch atual: nenhuma comp chegou a {op.minimo} times. "
                  "O arquivo antigo foi mantido.")
-    frente = set(curadoria.get("linha_de_frente", []))
+    frente = {limpo(i) for i in curadoria.get("linha_de_frente", [])}
     comps = sorted((resumir(k, v, nomes, frente) for k, v in grupos.items()),
                    key=lambda c: c["media"])[:op.maximo]
     vistos = collections.Counter()
@@ -413,6 +435,10 @@ def main():
         if vistos[c["id"]] > 1:
             c["id"] += f"-{vistos[c['id']]}"
         recomendar(c, curadoria, nomes)
+
+    sem_foto = {u["nome"] for c in comps for u in c["time"] if not u["foto"]}
+    if sem_foto:
+        print(f"AVISO: sem foto na Data Dragon: {', '.join(sorted(sem_foto))}", file=sys.stderr)
 
     notas = notas_dos_augments(comps, curadoria)
     catalogo = []

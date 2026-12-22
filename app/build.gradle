@@ -11,11 +11,19 @@ android {
         applicationId 'app.prancheta'
         minSdk 26
         targetSdk 36
-        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionCode 10 + (System.getenv('GITHUB_RUN_NUMBER') ?: '0').toInteger()
         versionName '0.2'
     }
 
     signingConfigs {
+        // Só para o APK de teste: mesma assinatura sempre, para instalar por cima do anterior.
+        // Está no repositório de propósito e nunca assina a versão da loja.
+        teste {
+            storeFile file('teste.jks')
+            storePassword 'teste123'
+            keyAlias 'teste'
+            keyPassword 'teste123'
+        }
         loja {
             def arquivo = System.getenv('KEYSTORE_ARQUIVO')
             if (arquivo) {
@@ -28,6 +36,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            signingConfig signingConfigs.teste
+        }
         release {
             minifyEnabled false
             if (System.getenv('KEYSTORE_ARQUIVO')) signingConfig signingConfigs.loja

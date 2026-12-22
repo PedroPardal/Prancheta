@@ -24,7 +24,7 @@ O `app/src/main/assets/meta.json` que vem no zip (e não vai para o GitHub) tem 
 ## Antes de publicar
 
 1. Registre o app em https://developer.riotgames.com e peça a chave. A chave de desenvolvimento serve para testar, mas vence em 24 horas.
-2. No GitHub, crie o secret `RIOT_KEY` e rode **Coletar dados**. Com a chave pessoal, ligue o agendamento em `coletor.yml`.
+2. No GitHub, crie o secret `RIOT_KEY` e rode **Coletar dados**. Quando ele termina, **Gerar app** roda sozinho e deixa o APK de teste em Releases. Com a chave pessoal, ligue o agendamento em `coletor.yml`.
 3. Revise `curadoria.json` com a sua opinião sobre os augments e, nas comps principais, preencha `posicoes`. Ele só tem os 43 dos dados de teste, e o set tem centenas.
 4. O app baixa os dados do endereço em `url_dados` (`app/src/main/res/values/strings.xml`), que já aponta para o `dados/meta.json` deste repositório. Se mudar o nome do repositório, troque lá também.
 5. Crie a chave de assinatura, guarde uma cópia e cadastre `KEYSTORE_B64`, `KEYSTORE_SENHA` e `KEYSTORE_ALIAS`. Rode **Gerar app** marcando a opção da loja.
