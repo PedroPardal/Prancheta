@@ -32,7 +32,7 @@ final class Fotos {
         void andou(int prontas, int faltaram, int total);
     }
 
-    private static final LruCache<String, Bitmap> MEMORIA = new LruCache<String, Bitmap>(160);
+    private static final LruCache<String, Bitmap> MEMORIA = new LruCache<String, Bitmap>(300);
     private static final ExecutorService FILA = Executors.newFixedThreadPool(4);
     private static final Handler TELA = new Handler(Looper.getMainLooper());
     private static final int LIMITE_BYTES = 1024 * 1024;
@@ -73,7 +73,7 @@ final class Fotos {
             FILA.execute(new Runnable() {
                 @Override
                 public void run() {
-                    if (carregar(c, url) != null) prontas.incrementAndGet();
+                    if (garantir(c, url)) prontas.incrementAndGet();
                     else faltaram.incrementAndGet();
                     TELA.post(new Runnable() {
                         @Override
@@ -84,6 +84,11 @@ final class Fotos {
                 }
             });
         }
+    }
+
+    /** Só confere se está guardada; abrir centenas de fotos aqui travaria a fila à toa. */
+    private static boolean garantir(Context c, String url) {
+        return arquivo(c, url).length() > 0 || carregar(c, url) != null;
     }
 
     private static Bitmap carregar(Context c, String url) {

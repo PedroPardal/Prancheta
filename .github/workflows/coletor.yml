@@ -2,6 +2,11 @@ name: Coletar dados
 
 on:
   workflow_dispatch:
+    inputs:
+      so_augments:
+        description: 'Refazer só os augments, sem baixar partidas (depois de mexer na curadoria)'
+        type: boolean
+        default: false
   # Tire o # das duas linhas abaixo quando tiver a chave pessoal da Riot (a de desenvolvimento vence em 24 h).
   # schedule:
   #   - cron: '17 9 * * *'
@@ -20,7 +25,7 @@ jobs:
       - name: Baixar partidas e gerar o meta.json
         env:
           RIOT_KEY: ${{ secrets.RIOT_KEY }}
-        run: python coletor/coletar.py
+        run: python coletor/coletar.py ${{ inputs.so_augments && '--so-augments' || '' }}
       - name: Salvar no repositório
         run: |
           git config user.name "coletor"

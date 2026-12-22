@@ -33,6 +33,10 @@ final class RetratoView extends View implements Fotos.Pronta {
         return new RetratoView(c, i.nome, i.foto, Ui.LINHA, 0, ladoDp);
     }
 
+    static RetratoView de(Context c, Dados.Augment a, int ladoDp) {
+        return new RetratoView(c, a.nome, a.foto, Ui.corRaridade(a.raridade), 0, ladoDp);
+    }
+
     private RetratoView(Context c, String nome, String url, int cor, int estrelas, int ladoDp) {
         super(c);
         this.lado = Ui.dp(c, ladoDp);
@@ -67,7 +71,8 @@ final class RetratoView extends View implements Fotos.Pronta {
         float raio = lado * 0.14f;
         forma.reset();
         forma.addRoundRect(caixa, raio, raio, Path.Direction.CW);
-        pintar(tela, foto, forma, caixa, pincel);
+        pintar(tela, null, forma, caixa, pincel); // fundo: os ícones de augment são transparentes
+        if (foto != null) pintar(tela, foto, forma, caixa, pincel);
         if (foto == null) {
             letras.setTextSize(lado * 0.38f);
             tela.drawText(iniciais, lado / 2f, faixa + lado / 2f + letras.getTextSize() * 0.35f, letras);

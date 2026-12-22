@@ -13,6 +13,7 @@ import argparse
 import collections
 import concurrent.futures
 import datetime
+import html
 import json
 import os
 import pathlib
@@ -149,6 +150,8 @@ def nomes_oficiais():
         # o id exato vem por último, para vencer quando dois ids ficam iguais depois de limpos
         tabela[tipo] = {limpo(v["id"]): v for v in bruto.values()}
         tabela[tipo].update({v["id"].lower(): v for v in bruto.values()})
+    ingles = ddragon(f"/cdn/{versao}/data/en_US/tft-augments.json")["data"]
+    tabela["augments_en"] = {v["id"].lower(): v["name"] for v in ingles.values()}
     return versao, tabela
 
 
@@ -353,10 +356,11 @@ def resumir(chave, times, nomes, linha_de_frente):
         "top4": round(100 * sum(t["placement"] <= 4 for t in times) / n, 1),
         "time": [unidade(i) for i in base], "origem_posicao": "sugerida",
         "itens": listas, "componentes": [], "dicas": [],
-        "_perfil": {"estilo": estilo, "dano": dano, "custo": custo,
-                    "traits": {t.lower() for t, q in traits.items() if q / n >= 0.6},
-                    "itens": {i for u in base for i in map(curto, dict(itens[u].most_common(3)))},
-                    "campeoes": {i.lower() for i in base}},
+        # o que as regras de augments olham
+        "perfil": {"estilo": estilo, "dano": dano, "custo": custo,
+                   "traits": sorted(t.lower() for t, q in traits.items() if q / n >= 0.6),
+                   "itens": sorted({i for u in base for i in map(curto, dict(itens[u].most_common(3)))}),
+                   "campeoes": sorted(limpo(i) for i in base)},
     }
 
 
@@ -376,13 +380,111 @@ def pontos(regra, perfil):
         if perfil[campo] not in (aceitos if isinstance(aceitos, list) else [aceitos]):
             return None
         total += valor
-    if set(regra.get("itens", [])) & perfil["itens"]:
+    if regra.get("campeoes"):
+        if not set(regra["campeoes"]) & set(perfil["campeoes"]):
+            return None
+        total += 4
+    if set(regra.get("itens", [])) & set(perfil["itens"]):
         total += 2
     return total
 
 
+# ---------- catálogo de augments ----------
+
+def texto_limpo(descricao, limite=150):
+    """Tira as marcas de formatação da descrição oficial e corta no fim de uma palavra."""
+    s = re.sub(r"<[^>]+>", " ", descricao or "")
+    s = html.unescape(re.sub(r"%i:\w+%|\{\{.*?\}\}|@[^@\s]*@", "", s))
+    s = re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", s)).strip()
+    return s if len(s) <= limite else s[:limite].rsplit(" ", 1)[0].rstrip(",.;: ") + "…"
+
+
+def regra_automatica(ident, texto, nomes):
+    """Deduz para que comps o augment serve, pelo id e pela descrição oficial em português."""
+    regra = {}
+    traits = {v["id"].lower(): v for v in nomes["trait"].values()}
+    achado = re.match(r"DA_19_(\w+?)(Crown|Circlet|PrismaticTour)", ident) or re.match(r"DA_(\w+?)19_", ident)
+    if achado:
+        grupo = achado[1].lower() + "19"
+        if any(t.endswith("_" + grupo) for t in traits):
+            return {"trait": grupo}
+        if achar("champion", "da_" + grupo, nomes):
+            return {"campeoes": [limpo(grupo)]}
+
+    def cita(nome):
+        return len(nome) >= 3 and re.search(rf"(?<!\w){re.escape(nome)}(?!\w)", texto)
+
+    citados = {limpo(v["id"]) for v in nomes["champion"].values() if "19" in v["id"] and cita(v["name"])}
+    if citados:
+        return {"campeoes": sorted(citados)}
+    das_traits = [t for t, v in traits.items() if "19" in t and "unique" not in t and cita(v["name"])]
+    if len(das_traits) == 1:
+        return {"trait": das_traits[0].split("_")[-1]}
+
+    itens = {curto(v["id"]) for v in nomes["item"].values()
+             if not re.search(r"component|emblem|19|augment", v["id"].lower()) and cita(v["name"])}
+    if itens:
+        regra["itens"] = sorted(itens)
+    baixo = texto.lower()
+    if re.search(r"atualizaç|duplicador|cópias? de", baixo):
+        regra["estilo"] = "reroll"
+    elif re.search(r"\bxp\b|experiência|nível (8|9|10)", baixo):
+        regra["estilo"] = ["fast8", "fast9"]
+    custo = re.search(r"custo (\d)", baixo)
+    if custo:
+        regra["custo"] = int(custo[1])
+    ad = bool(re.search(r"dano de ataque|espada g\.p\.c|arco recurvo", baixo))
+    ap = bool(re.search(r"poder de habilidade|bastão desnecess|lágrima da deusa", baixo))
+    if ad != ap:
+        regra["dano"] = "ad" if ad else "ap"
+    if not regra:
+        regra["geral"] = 1 if re.search(r"ouro|componente|bigorna|emblema", baixo) else 0
+    return regra
+
+
+def completar_augments(curadoria, nomes, versao):
+    """Deixa em curadoria["augments"] todos os augments do set, com nome, ícone, efeito e regra."""
+    raridades = json.loads((AQUI / "raridades.json").read_text(encoding="utf-8"))
+    exatas, folgadas = {}, collections.defaultdict(set)
+
+    def folgado(nome):
+        return re.sub(r"[^a-z0-9+]", "", unicodedata.normalize("NFKD", nome).lower())
+
+    for r in ("prata", "ouro", "prismatico"):
+        for nome in raridades[r]:
+            exatas[nome] = r
+            folgadas[folgado(nome)].add(r)
+    feitas = curadoria["augments"]
+    todos, sem_raridade, usadas = {}, [], set()
+    for v in {v["id"]: v for v in nomes["augments"].values()}.values():
+        ident = v["id"]
+        ingles = nomes["augments_en"].get(ident.lower(), "")
+        regra = feitas.get(ident)
+        opcoes = folgadas.get(folgado(ingles), set())
+        raridade = (regra or {}).get("raridade") or exatas.get(ingles) or (min(opcoes) if len(opcoes) == 1 else None)
+        if not raridade:
+            sem_raridade.append(ingles or ident)
+            continue
+        usadas.add(folgado(ingles))
+        texto = texto_limpo(v.get("description"), 400)
+        nova = dict(regra) if regra else dict(regra_automatica(ident, texto, nomes), automatica=True)
+        nova.update(nome=v["name"], raridade=raridade, foto=foto_de("augments", ident, nomes))
+        nova.setdefault("efeito", texto_limpo(v.get("description")))
+        if nova.get("trait") and not any(t.endswith(nova["trait"].lower()) for t in nomes["trait"]):
+            print(f"AVISO: {ident} usa a trait {nova['trait']}, que não existe. Corrija na curadoria.", file=sys.stderr)
+        todos[ident] = nova
+    for ident in feitas.keys() - todos.keys():
+        print(f"AVISO: {ident} não existe na Data Dragon {versao}: ficou de fora.", file=sys.stderr)
+    faltam = sorted(n for n in exatas if folgado(n) not in usadas)
+    print(f"Augments: {len(todos)} no catálogo. {len(sem_raridade)} sem raridade conhecida, fora: "
+          f"{', '.join(sorted(sem_raridade)[:60])}", file=sys.stderr)
+    if faltam:
+        print(f"Na lista de raridades, mas não na Data Dragon: {', '.join(faltam[:60])}", file=sys.stderr)
+    curadoria["augments"] = todos
+
+
 def recomendar(comp, curadoria, nomes):
-    perfil = comp.pop("_perfil")
+    perfil = comp["perfil"]
     ajuste = curadoria.get("comps", {}).get(comp["id"], {})
     fora = set(ajuste.get("tirar", []))
     achados = {}
@@ -395,13 +497,14 @@ def recomendar(comp, curadoria, nomes):
     for ident in ajuste.get("prioridade", []):
         achados[ident] = 99
     achados = {i: p for i, p in achados.items() if i in curadoria["augments"]}
-    # até 5 por raridade: no jogo as três opções vêm da mesma
+    # até 6 por raridade: no jogo as três opções vêm da mesma
     por_raridade = collections.defaultdict(list)
     def ordem(x):
-        return -x[1], curadoria["augments"].get(x[0], {}).get("geral", 0), x[0]
+        regra = curadoria["augments"][x[0]]
+        return -x[1], bool(regra.get("automatica")), regra.get("geral", 0), x[0]
     for ident, p in sorted(achados.items(), key=ordem):
         r = curadoria["augments"].get(ident, {}).get("raridade", "")
-        if len(por_raridade[r]) < 5:
+        if len(por_raridade[r]) < 6:
             por_raridade[r].append((ident, p))
     escolhidos = [x for lista in por_raridade.values() for x in lista]
     comp["augments"] = [{"id": i, **({"prioridade": True} if p >= 4 else {})} for i, p in escolhidos]
@@ -446,8 +549,42 @@ def main():
     arg.add_argument("--minimo", type=int, default=60, help="times para a comp entrar")
     arg.add_argument("--maximo", type=int, default=25, help="comps no arquivo")
     arg.add_argument("--saida", default=str(AQUI.parent / "dados" / "meta.json"))
+    arg.add_argument("--so-augments", action="store_true",
+                     help="refaz só os augments do arquivo atual, sem baixar partidas nem usar a chave")
     op = arg.parse_args()
 
+    curadoria = json.loads((AQUI / "curadoria.json").read_text(encoding="utf-8"))
+    versao, nomes = nomes_oficiais()
+    completar_augments(curadoria, nomes, versao)
+    saida = pathlib.Path(op.saida)
+    if op.so_augments:
+        meta = json.loads(saida.read_text(encoding="utf-8"))
+        for c in meta["comps"]:
+            if "perfil" not in c:
+                sys.exit("Este meta.json é de uma versão antiga do coletor. Rode uma coleta completa antes.")
+            c["componentes"] = []
+    else:
+        meta = coletar(op, curadoria, nomes)
+
+    comps = meta["comps"]
+    for c in comps:
+        recomendar(c, curadoria, nomes)
+    notas = notas_dos_augments(comps, curadoria)
+    catalogo = [{"id": ident, "nome": regra["nome"], "raridade": regra["raridade"], "foto": regra["foto"],
+                 "nota": notas.get(ident, ""), "efeito": regra.get("efeito", "")}
+                for ident, regra in curadoria["augments"].items()]
+    catalogo.sort(key=lambda a: sem_acento(a["nome"]))
+    meta.update({"imagens": f"https://ddragon.leagueoflegends.com/cdn/{versao}/img", "augments": catalogo})
+
+    saida.parent.mkdir(parents=True, exist_ok=True)
+    temp = saida.with_suffix(".tmp")
+    temp.write_text(json.dumps(meta, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    temp.replace(saida)
+    print(f"{meta['partidas']} partidas, {len(comps)} comps, {len(catalogo)} augments "
+          f"({sum(bool(a['nota']) for a in catalogo)} com nota) em {saida}")
+
+
+def coletar(op, curadoria, nomes):
     chave = os.environ.get("RIOT_KEY")
     if not chave:
         sys.exit("Falta a chave: RIOT_KEY=RGAPI-... python3 coletor/coletar.py")
@@ -455,16 +592,6 @@ def main():
     for r in regioes:
         if r not in REGIAO:
             sys.exit(f"Região desconhecida: {r}. Use: {', '.join(REGIAO)}")
-
-    curadoria = json.loads((AQUI / "curadoria.json").read_text(encoding="utf-8"))
-    versao, nomes = nomes_oficiais()
-    for ident, regra in list(curadoria["augments"].items()):
-        if ident.lower() not in nomes["augments"]:
-            print(f"AVISO: {ident} não existe na Data Dragon {versao}: ficou de fora.", file=sys.stderr)
-            del curadoria["augments"][ident]
-        elif regra.get("trait") and not any(t.endswith(regra["trait"].lower()) for t in nomes["trait"]):
-            print(f"AVISO: {ident} usa a trait {regra['trait']}, que não existe. Corrija na curadoria. "
-                  f"Traits: {', '.join(sorted({v['id'] for v in nomes['trait'].values() if '19' in v['id']}))}", file=sys.stderr)
     riot = Riot(chave.strip())
     conferir_chave(riot, regioes[0])
     brutas = baixar_partidas(riot, regioes, op.jogadores, op.por_jogador, op.dias)
@@ -487,28 +614,13 @@ def main():
         vistos[c["id"]] += 1
         if vistos[c["id"]] > 1:
             c["id"] += f"-{vistos[c['id']]}"
-        recomendar(c, curadoria, nomes)
 
     sem_foto = {u["nome"] for c in comps for u in c["time"] if not u["foto"]}
     if sem_foto:
         print(f"AVISO: sem foto na Data Dragon: {', '.join(sorted(sem_foto))}", file=sys.stderr)
-
-    notas = notas_dos_augments(comps, curadoria)
-    catalogo = []
-    for ident, regra in curadoria["augments"].items():
-        catalogo.append({"id": ident, "nome": nomes["augments"][ident.lower()]["name"],
-                         "raridade": regra["raridade"], "nota": notas.get(ident, "C"),
-                         "efeito": regra.get("efeito", "")})
-    meta = {"versao": 1, "set": numero_set, "patch": curadoria.get("patch") or patch,
+    return {"versao": 1, "set": numero_set, "patch": curadoria.get("patch") or patch,
             "atualizado": datetime.date.today().isoformat(), "origem": "coletor",
-            "imagens": f"https://ddragon.leagueoflegends.com/cdn/{versao}/img",
-            "partidas": len(partidas), "augments": catalogo, "comps": comps}
-    saida = pathlib.Path(op.saida)
-    saida.parent.mkdir(parents=True, exist_ok=True)
-    temp = saida.with_suffix(".tmp")
-    temp.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
-    temp.replace(saida)
-    print(f"{len(partidas)} partidas, {len(comps)} comps, {len(catalogo)} augments em {saida}")
+            "partidas": len(partidas), "comps": comps}
 
 
 if __name__ == "__main__":

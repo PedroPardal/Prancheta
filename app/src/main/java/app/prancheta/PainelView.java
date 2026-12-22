@@ -2,14 +2,21 @@ package app.prancheta;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.graphics.drawable.ColorDrawable;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.widget.BaseAdapter;
+import android.widget.HorizontalScrollView;
 import android.widget.LinearLayout;
+import android.widget.ListView;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.TreeSet;
 
 /**
  * Painel de consulta, igual dentro do app e por cima do jogo.
@@ -23,6 +30,9 @@ final class PainelView extends LinearLayout {
     private static final int TABULEIRO = 0;
     private static final int AUGMENTS = 1;
     private static final int ITENS = 2;
+
+    private static final int COMPARAR = 3; // o jogo oferece três augments por vez
+    private static final int MINIATURAS = 6;
 
     private static final String[] RARIDADES = {"", "prata", "ouro", "prismatico"};
     private static final String[] ORDENS = {Dados.POR_TOP1, Dados.POR_TOP4, Dados.POR_MEDIA};
@@ -43,6 +53,7 @@ final class PainelView extends LinearLayout {
     private final LinearLayout filtros;
     private final LinearLayout corpo;
     private final ScrollView rolagem;
+    private final ListView lista; // são centenas de augments: só as linhas visíveis existem
 
     private String fixada;
     private String ordem;
@@ -50,6 +61,9 @@ final class PainelView extends LinearLayout {
     private boolean listaDeAugments;
     private int parte = TABULEIRO;
     private String raridade = "";
+    private char letra; // 0 = todas
+    private final List<Dados.Augment> comparados = new ArrayList<Dados.Augment>();
+    private int rolagemDasLetras;
 
     PainelView(Context c, Dados dados, SharedPreferences prefs, AoFechar aoFechar) {
         super(c);
@@ -81,6 +95,14 @@ final class PainelView extends LinearLayout {
         rolagem.addView(corpo);
         addView(rolagem, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f));
 
+        lista = new ListView(c);
+        lista.setDivider(null);
+        lista.setDividerHeight(Ui.dp(c, 6));
+        lista.setSelector(new ColorDrawable(0));
+        lista.setClipToPadding(false);
+        lista.setPadding(Ui.dp(c, 12), 0, Ui.dp(c, 12), Ui.dp(c, 16));
+        addView(lista, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1f));
+
         desenhar();
     }
 
@@ -88,6 +110,9 @@ final class PainelView extends LinearLayout {
         topo.removeAllViews();
         filtros.removeAllViews();
         corpo.removeAllViews();
+        lista.setAdapter(null);
+        lista.setVisibility(GONE);
+        rolagem.setVisibility(VISIBLE);
         Dados.Comp comp = aberta == null ? null : dados.comp(aberta);
         if (comp != null) {
             topoDaComp(comp);
@@ -96,7 +121,8 @@ final class PainelView extends LinearLayout {
             else tabuleiroDaComp(comp);
         } else {
             topoGeral();
-            if (listaDeAugments) corpoAugments();
+            if (listaDeAugments && comparados.size() == COMPARAR) corpoComparacao();
+            else if (listaDeAugments) corpoAugments();
             else corpoComps();
         }
         rolagem.scrollTo(0, 0);
@@ -111,7 +137,11 @@ final class PainelView extends LinearLayout {
         topo.addView(new View(getContext()), new LayoutParams(0, 1, 1f));
         if (aoFechar != null) topo.addView(botaoFechar());
         if (listaDeAugments) {
-            filtrosDeRaridade();
+            if (comparados.size() < COMPARAR) {
+                filtrosDeRaridade();
+                filtroDeLetras();
+                bandeja();
+            }
         } else {
             faixa(new String[]{"Top 1", "Top 4", "Média"}, posicao(ORDENS, ordem), null, new Escolher() {
                 @Override
@@ -135,7 +165,6 @@ final class PainelView extends LinearLayout {
             @Override
             public void onClick(View v) {
                 listaDeAugments = augments;
-                raridade = "";
                 desenhar();
             }
         });
@@ -224,6 +253,8 @@ final class PainelView extends LinearLayout {
             @Override
             public void escolheu(int i) {
                 raridade = RARIDADES[i];
+                letra = 0;
+                rolagemDasLetras = 0;
                 desenhar();
             }
         });
@@ -440,64 +471,238 @@ final class PainelView extends LinearLayout {
 
     // ---------- lista de augments ----------
 
-    private void corpoAugments() {
-        String notaAtual = null;
-        for (String nota : new String[]{"S", "A", "B", "C", "D", ""}) {
-            for (Dados.Augment a : dados.augments.values()) {
-                if (!nota.equals(a.nota)) continue;
-                if (!raridade.isEmpty() && !raridade.equals(a.raridade)) continue;
-                if (!nota.equals(notaAtual)) {
-                    notaAtual = nota;
-                    if (!nota.isEmpty()) {
-                        LayoutParams p = new LayoutParams(Ui.dp(getContext(), 32), Ui.dp(getContext(), 32));
-                        p.setMargins(0, Ui.dp(getContext(), 8), 0, Ui.dp(getContext(), 8));
-                        corpo.addView(Ui.quadradoNota(getContext(), nota, 32), p);
-                    }
+    /** Fileira de letras: acha o augment em um toque, sem abrir teclado por cima do jogo. */
+    private void filtroDeLetras() {
+        Context c = getContext();
+        TreeSet<Character> letras = new TreeSet<Character>();
+        for (Dados.Augment a : dados.filtrar(raridade, (char) 0)) letras.add(a.letra());
+        LinearLayout fila = new LinearLayout(c);
+        for (final char l : letras) {
+            boolean ativa = l == letra;
+            TextView t = Ui.texto(c, String.valueOf(l), 16, ativa ? Ui.LOUSA : Ui.GIZ);
+            t.setTypeface(Ui.TITULO);
+            t.setGravity(Gravity.CENTER);
+            t.setSelected(ativa);
+            t.setContentDescription("Augments com " + l);
+            t.setBackground(Ui.caixa(c, ativa ? Ui.AMARELO : Ui.LOUSA_ALTA, 8));
+            t.setOnClickListener(new OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    letra = letra == l ? 0 : l;
+                    desenhar();
                 }
-                corpo.addView(linhaAugment(a, false, dados.compsDoAugment(a.id)));
-            }
+            });
+            LayoutParams p = new LayoutParams(Ui.dp(c, 38), Ui.dp(c, 38));
+            p.rightMargin = Ui.dp(c, 5);
+            fila.addView(t, p);
         }
+        final HorizontalScrollView faixa = new HorizontalScrollView(c) {
+            @Override
+            protected void onScrollChanged(int x, int y, int antesX, int antesY) {
+                super.onScrollChanged(x, y, antesX, antesY);
+                if (isLaidOut()) rolagemDasLetras = x;
+            }
+        };
+        faixa.setHorizontalScrollBarEnabled(false);
+        faixa.addView(fila);
+        final int onde = rolagemDasLetras;
+        faixa.post(new Runnable() {
+            @Override
+            public void run() {
+                faixa.scrollTo(onde, 0);
+            }
+        });
+        filtros.addView(faixa, comMargem(8));
     }
 
-    private View linhaAugment(Dados.Augment a, boolean prioridade, List<String> comps) {
+    /** Os augments já tocados para comparar, enquanto não chegam a três. */
+    private void bandeja() {
+        if (comparados.isEmpty()) return;
+        Context c = getContext();
+        LinearLayout fila = new LinearLayout(c);
+        fila.setGravity(Gravity.CENTER_VERTICAL);
+        for (final Dados.Augment a : comparados) {
+            View icone = RetratoView.de(c, a, 34);
+            icone.setContentDescription("Tirar " + a.nome + " da comparação");
+            icone.setOnClickListener(new OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    comparados.remove(a);
+                    desenhar();
+                }
+            });
+            LayoutParams p = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+            p.rightMargin = Ui.dp(c, 6);
+            fila.addView(icone, p);
+        }
+        int faltam = COMPARAR - comparados.size();
+        fila.addView(Ui.texto(c, faltam == 1 ? "Toque em mais 1 para comparar"
+                : "Toque em mais " + faltam + " para comparar", 13, Ui.GIZ_FRACO));
+        filtros.addView(fila, comMargem(8));
+    }
+
+    private void corpoAugments() {
+        final List<Dados.Augment> achados = dados.filtrar(raridade, letra);
+        if (achados.isEmpty()) {
+            corpo.addView(aviso("Nenhum augment carregado. Abra o app e toque em Atualizar dados."));
+            return;
+        }
+        rolagem.setVisibility(GONE);
+        lista.setVisibility(VISIBLE);
+        lista.setAdapter(new BaseAdapter() {
+            @Override
+            public int getCount() {
+                return achados.size();
+            }
+
+            @Override
+            public Object getItem(int i) {
+                return achados.get(i);
+            }
+
+            @Override
+            public long getItemId(int i) {
+                return i;
+            }
+
+            @Override
+            public View getView(int i, View antiga, ViewGroup pai) {
+                final Dados.Augment a = achados.get(i);
+                View linha = linhaAugment(a, false, dados.compsDoAugment(a.id));
+                linha.setOnClickListener(new OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        if (!comparados.remove(a)) comparados.add(a);
+                        letra = 0;
+                        desenhar();
+                    }
+                });
+                return linha;
+            }
+        });
+    }
+
+    /** Os três augments lado a lado: ícone, nota e as comps em que cada um encaixa. */
+    private void corpoComparacao() {
+        Context c = getContext();
+        LinearLayout fila = new LinearLayout(c);
+        for (int i = 0; i < comparados.size(); i++) {
+            LayoutParams p = new LayoutParams(0, LayoutParams.MATCH_PARENT, 1f);
+            if (i > 0) p.leftMargin = Ui.dp(c, 6);
+            fila.addView(cartao(comparados.get(i)), p);
+        }
+        corpo.addView(fila, comMargem(10));
+        TextView outra = Ui.botao(c, "Comparar outros três", Ui.LOUSA_ALTA, Ui.AMARELO);
+        outra.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                comparados.clear();
+                letra = 0;
+                desenhar();
+            }
+        });
+        corpo.addView(outra, comMargem(0));
+    }
+
+    private View cartao(final Dados.Augment a) {
+        Context c = getContext();
+        LinearLayout cartao = new LinearLayout(c);
+        cartao.setOrientation(VERTICAL);
+        cartao.setGravity(Gravity.CENTER_HORIZONTAL);
+        cartao.setPadding(Ui.dp(c, 6), Ui.dp(c, 10), Ui.dp(c, 6), Ui.dp(c, 6));
+        cartao.setBackground(Ui.contorno(c, Ui.LOUSA_ALTA, Ui.corRaridade(a.raridade), 10));
+
+        LinearLayout cima = new LinearLayout(c);
+        cima.setGravity(Gravity.CENTER_VERTICAL);
+        cima.addView(RetratoView.de(c, a, 40));
+        LayoutParams pn = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
+        pn.leftMargin = Ui.dp(c, 6);
+        cima.addView(selo(a.nota, 32), pn);
+        cartao.addView(cima, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
+
+        TextView nome = Ui.texto(c, a.nome, 14, Ui.GIZ);
+        nome.setTypeface(Ui.TITULO);
+        nome.setGravity(Gravity.CENTER);
+        nome.setPadding(0, Ui.dp(c, 6), 0, Ui.dp(c, 4));
+        cartao.addView(nome);
+
+        List<Dados.Comp> comps = dados.compsDoAugment(a.id);
+        TextView quantas = Ui.texto(c, comps.isEmpty() ? "Sem comp indicada"
+                : comps.size() == 1 ? "Encaixa em 1 comp" : "Encaixa em " + comps.size() + " comps", 12, Ui.GIZ_FRACO);
+        quantas.setGravity(Gravity.CENTER);
+        cartao.addView(quantas);
+        for (Dados.Comp comp : melhores(comps, 3)) {
+            cartao.addView(miniatura(comp),
+                    new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT));
+        }
+        return cartao;
+    }
+
+    /** A comp fixada vem primeiro, se estiver entre as indicadas. */
+    private List<Dados.Comp> melhores(List<Dados.Comp> comps, int quantas) {
+        List<Dados.Comp> ordem = new ArrayList<Dados.Comp>(comps);
+        for (Dados.Comp c : comps) {
+            if (!c.id.equals(fixada)) continue;
+            ordem.remove(c);
+            ordem.add(0, c);
+        }
+        return ordem.subList(0, Math.min(quantas, ordem.size()));
+    }
+
+    private View miniatura(final Dados.Comp comp) {
+        MiniCompView mini = new MiniCompView(getContext(), comp, comp.id.equals(fixada));
+        mini.setOnClickListener(new OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                aberta = comp.id;
+                parte = TABULEIRO;
+                desenhar();
+            }
+        });
+        return mini;
+    }
+
+    private TextView selo(String nota, int ladoDp) {
+        TextView t = Ui.quadradoNota(getContext(), nota.isEmpty() ? "?" : nota, ladoDp);
+        t.setContentDescription(nota.isEmpty() ? "Sem nota" : "Nota " + nota);
+        return t;
+    }
+
+    private View linhaAugment(Dados.Augment a, boolean prioridade, List<Dados.Comp> comps) {
         Context c = getContext();
         LinearLayout linha = new LinearLayout(c);
-        linha.setBackground(Ui.caixa(c, Ui.LOUSA_ALTA, 8));
+        linha.setBackground(comps != null && comparados.contains(a)
+                ? Ui.contorno(c, Ui.LOUSA_ALTA, Ui.AMARELO, 8)
+                : Ui.caixa(c, Ui.LOUSA_ALTA, 8));
         linha.setPadding(Ui.dp(c, 10), Ui.dp(c, 9), Ui.dp(c, 10), Ui.dp(c, 9));
-        linha.setGravity(Gravity.CENTER_VERTICAL);
-
-        View cor = new View(c);
-        cor.setBackground(Ui.caixa(c, Ui.corRaridade(a.raridade), 5));
-        linha.addView(cor, new LayoutParams(Ui.dp(c, 10), Ui.dp(c, 10)));
+        linha.addView(RetratoView.de(c, a, 44));
 
         LinearLayout textos = new LinearLayout(c);
         textos.setOrientation(VERTICAL);
         TextView nome = Ui.texto(c, a.nome, 15, Ui.GIZ);
         nome.setTypeface(Ui.FORTE);
         textos.addView(nome);
+        if (prioridade) {
+            TextView marca = Ui.texto(c, "Prioridade nesta comp", 12, Ui.AMARELO);
+            marca.setPadding(0, Ui.dp(c, 2), 0, 0);
+            textos.addView(marca);
+        }
         if (!a.efeito.isEmpty()) {
             TextView ef = Ui.texto(c, a.efeito, 12, Ui.GIZ_FRACO);
             ef.setPadding(0, Ui.dp(c, 2), 0, 0);
             textos.addView(ef);
         }
         if (comps != null && !comps.isEmpty()) {
-            TextView bom = Ui.texto(c, "Bom para " + Ui.juntar(comps, ", "), 12, Ui.AMARELO);
-            bom.setPadding(0, Ui.dp(c, 3), 0, 0);
-            textos.addView(bom);
+            Ui.Fluxo minis = new Ui.Fluxo(c, 8);
+            for (Dados.Comp comp : melhores(comps, MINIATURAS)) minis.addView(miniatura(comp));
+            LayoutParams pm = comMargem(0);
+            pm.topMargin = Ui.dp(c, 3);
+            textos.addView(minis, pm);
         }
         LayoutParams p = new LayoutParams(0, LayoutParams.WRAP_CONTENT, 1f);
-        p.leftMargin = Ui.dp(c, 10);
+        p.setMargins(Ui.dp(c, 10), 0, Ui.dp(c, 8), 0);
         linha.addView(textos, p);
-
-        if (prioridade) {
-            TextView selo = Ui.texto(c, "Prioridade", 11, Ui.LOUSA);
-            selo.setTypeface(Ui.FORTE);
-            selo.setPadding(Ui.dp(c, 7), Ui.dp(c, 4), Ui.dp(c, 7), Ui.dp(c, 4));
-            selo.setBackground(Ui.caixa(c, Ui.AMARELO, 6));
-            LayoutParams ps = new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT);
-            ps.leftMargin = Ui.dp(c, 8);
-            linha.addView(selo, ps);
-        }
+        linha.addView(selo(a.nota, 30));
         linha.setLayoutParams(comMargem(6));
         return linha;
     }

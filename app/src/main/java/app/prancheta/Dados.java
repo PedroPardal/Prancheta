@@ -4,12 +4,14 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
@@ -31,7 +33,19 @@ final class Dados {
         String nome;
         String raridade; // prata, ouro ou prismatico
         String efeito;
-        String nota;     // S, A, B ou C
+        String nota;     // S, A, B, C ou vazio quando não há base para dar nota
+        String foto;
+
+        /** Primeira letra, sem acento, para achar rápido na lista. */
+        char letra() {
+            String s = Normalizer.normalize(nome, Normalizer.Form.NFD).toUpperCase(Locale.ROOT);
+            for (int i = 0; i < s.length(); i++) {
+                char c = s.charAt(i);
+                if (c >= 'A' && c <= 'Z') return c;
+                if (c >= '0' && c <= '9') return '#';
+            }
+            return '#';
+        }
     }
 
     static final class Unidade {
@@ -136,7 +150,7 @@ final class Dados {
         return lista;
     }
 
-    /** Todas as fotos usadas, sem repetir. */
+    /** Todas as fotos usadas, sem repetir. Os ícones dos augments vão no fim da fila. */
     List<String> fotos() {
         Set<String> todas = new LinkedHashSet<String>();
         for (Comp c : comps) {
@@ -148,22 +162,41 @@ final class Dados {
             }
             for (Item i : c.componentes) todas.add(i.foto);
         }
+        for (Augment a : augments.values()) todas.add(a.foto);
         todas.remove(null);
         return new ArrayList<String>(todas);
     }
 
-    /** Nomes das comps que recomendam este augment. */
-    List<String> compsDoAugment(String augmentId) {
-        List<String> nomes = new ArrayList<String>();
-        for (Comp c : comps) {
+    /** Comps que recomendam este augment: primeiro onde ele é prioridade, depois as mais fortes. */
+    List<Comp> compsDoAugment(String augmentId) {
+        List<Comp> prioridade = new ArrayList<Comp>();
+        List<Comp> outras = new ArrayList<Comp>();
+        for (Comp c : ordenadas(POR_MEDIA)) {
             for (Escolha e : c.augments) {
-                if (e.augment.id.equals(augmentId)) {
-                    nomes.add(c.nome);
-                    break;
-                }
+                if (!e.augment.id.equals(augmentId)) continue;
+                (e.prioridade ? prioridade : outras).add(c);
+                break;
             }
         }
-        return nomes;
+        prioridade.addAll(outras);
+        return prioridade;
+    }
+
+    /** Augments de uma raridade e de uma letra, da melhor nota para a pior. Vazio ou 0 = todos. */
+    List<Augment> filtrar(String raridade, char letra) {
+        List<Augment> lista = new ArrayList<Augment>();
+        for (Augment a : augments.values()) {
+            if (!raridade.isEmpty() && !raridade.equals(a.raridade)) continue;
+            if (letra != 0 && letra != a.letra()) continue;
+            lista.add(a);
+        }
+        Collections.sort(lista, new Comparator<Augment>() {
+            @Override
+            public int compare(Augment a, Augment b) {
+                return peso(a.nota) - peso(b.nota); // empate mantém a ordem alfabética do arquivo
+            }
+        });
+        return lista;
     }
 
     static int peso(String nota) {
@@ -191,6 +224,7 @@ final class Dados {
             a.raridade = o.optString("raridade", "");
             a.efeito = o.optString("efeito", "");
             a.nota = o.optString("nota", "");
+            a.foto = d.foto("tft-augment", o.optString("foto", ""));
             d.augments.put(a.id, a);
         }
 
@@ -268,7 +302,7 @@ final class Dados {
     }
 
     private String foto(String pasta, String arquivo) {
-        if (imagens.isEmpty() || !arquivo.matches("[A-Za-z0-9_.-]+\\.png")) return null;
-        return imagens + "/" + pasta + "/" + arquivo;
+        if (imagens.isEmpty() || !arquivo.matches("[A-Za-z0-9_.+-]+\\.png")) return null;
+        return imagens + "/" + pasta + "/" + arquivo.replace("+", "%2B");
     }
 }
