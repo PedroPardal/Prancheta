@@ -665,24 +665,14 @@ final class PainelView extends LinearLayout {
     }
 
     private TextView selo(Dados.Augment a, int ladoDp) {
-        if (a.nota.isEmpty() && a.geral) {
-            Context c = getContext();
-            TextView t = Ui.texto(c, "Geral", 12, Ui.GIZ);
-            t.setTypeface(Ui.TITULO);
-            t.setGravity(Gravity.CENTER);
-            t.setPadding(Ui.dp(c, 6), 0, Ui.dp(c, 6), 0);
-            t.setHeight(Ui.dp(c, ladoDp));
-            t.setBackground(Ui.contorno(c, Ui.LOUSA_ALTA, Ui.GIZ_FRACO, 6));
-            return t;
-        }
         TextView t = Ui.quadradoNota(getContext(), a.nota.isEmpty() ? "?" : a.nota, ladoDp);
         t.setContentDescription(a.nota.isEmpty() ? "Sem nota" : "Nota " + a.nota);
         return t;
     }
 
     private View explicacao() {
-        return Ui.texto(getContext(), "A nota mede o encaixe com as comps fortes, não a taxa de vitória. "
-                + "Geral quer dizer que serve em qualquer comp.", 12, Ui.GIZ_FRACO);
+        return Ui.texto(getContext(), "A nota é do augment em geral, sem depender da comp. "
+                + "Média das listas de TFTAnalytics, METAsrc e TFT Academy.", 12, Ui.GIZ_FRACO);
     }
 
     private View linhaAugment(Dados.Augment a, boolean prioridade, List<Dados.Comp> comps) {

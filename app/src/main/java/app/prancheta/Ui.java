@@ -62,6 +62,7 @@ final class Ui {
             case 1: return 0xFFF5AE4F;
             case 2: return 0xFFF1DA7A;
             case 3: return 0xFF9CCB88;
+            case 4: return 0xFF93A8C4;
             default: return GIZ_FRACO;
         }
     }

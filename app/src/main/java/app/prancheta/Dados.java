@@ -33,7 +33,7 @@ final class Dados {
         String nome;
         String raridade; // prata, ouro ou prismatico
         String efeito;
-        String nota;     // S, A, B, C ou vazio quando não há base para dar nota
+        String nota;     // do augment em si: S, A, B, C, D ou vazio
         String foto;
         boolean geral;   // serve em qualquer comp
 
@@ -194,15 +194,10 @@ final class Dados {
         Collections.sort(lista, new Comparator<Augment>() {
             @Override
             public int compare(Augment a, Augment b) {
-                return ordem(a) - ordem(b); // empate mantém a ordem alfabética do arquivo
+                return peso(a.nota) - peso(b.nota); // empate mantém a ordem alfabética do arquivo
             }
         });
         return lista;
-    }
-
-    /** Os gerais ficam no meio: não são piores, só não dá para compará-los com os outros. */
-    private static int ordem(Augment a) {
-        return a.nota.isEmpty() && a.geral ? 5 : 2 * peso(a.nota);
     }
 
     static int peso(String nota) {

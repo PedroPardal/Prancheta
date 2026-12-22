@@ -20,7 +20,7 @@ Bolha flutuante para Android com comps e augments de TFT. O jogador ordena as co
 | Nomes em português e fotos | Data Dragon, da Riot. O app baixa cada foto uma vez e guarda no celular |
 | Posicionamento | Sugerido pela função de cada campeão, ou escolhido na mão em `curadoria.json`: a API da Riot não informa a posição das unidades |
 | Augments de cada comp | Regras de `curadoria.json`; para o resto do set, o coletor deduz pela descrição oficial. A API da Riot não informa augments |
-| Nota do augment | Encaixe com as comps fortes, comparado com os da mesma raridade. Augments genéricos (ouro, EXP, item aleatório) ficam como "Geral", sem nota. Uma `nota` escrita na curadoria vence |
+| Nota do augment | `coletor/notas.json`: de S a D, sem depender da comp. Média própria das listas de TFTAnalytics, METAsrc e TFT Academy. Pode mudar qualquer letra na mão e rodar **Coletar dados** com "Refazer só os augments". Não se atualiza sozinha: revise a cada patch |
 
 O `app/src/main/assets/meta.json` que vem no zip (e não vai para o GitHub) tem **dados de teste**, com números e posicionamentos do MetaTFT e augments de TFT Academy e TFTAnalytics. Não publique com ele. O pacote da loja se recusa a compilar enquanto o arquivo estiver marcado como teste.
 

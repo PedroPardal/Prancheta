@@ -457,6 +457,10 @@ def generico(regra):
 def completar_augments(curadoria, nomes, versao):
     """Deixa em curadoria["augments"] todos os augments do set, com nome, ícone, efeito e regra."""
     raridades = json.loads((AQUI / "raridades.json").read_text(encoding="utf-8"))
+    notas = {}
+    for lista in json.loads((AQUI / "notas.json").read_text(encoding="utf-8")).values():
+        if isinstance(lista, dict):
+            notas.update(lista)
     exatas, folgadas = {}, collections.defaultdict(set)
 
     def folgado(nome):
@@ -466,6 +470,7 @@ def completar_augments(curadoria, nomes, versao):
         for nome in raridades[r]:
             exatas[nome] = r
             folgadas[folgado(nome)].add(r)
+    parecidas = {(exatas[n], folgado(n)): nota for n, nota in notas.items() if n in exatas}
     feitas = curadoria["augments"]
     todos, sem_raridade, usadas = {}, [], set()
     for v in {v["id"]: v for v in nomes["augments"].values()}.values():
@@ -482,6 +487,8 @@ def completar_augments(curadoria, nomes, versao):
         nova = dict(regra) if regra else dict(regra_automatica(ident, texto, nomes), automatica=True)
         nova.update(nome=v["name"], raridade=raridade, foto=foto_de("augments", ident, nomes))
         nova.setdefault("efeito", texto_limpo(v.get("description")))
+        # nota do augment em si, sem depender da comp; a da curadoria vence
+        nova.setdefault("nota", notas.get(ingles) or parecidas.get((raridade, folgado(ingles)), ""))
         if nova.get("trait") and not any(t.endswith(nova["trait"].lower()) for t in nomes["trait"]):
             print(f"AVISO: {ident} usa a trait {nova['trait']}, que não existe. Corrija na curadoria.", file=sys.stderr)
         todos[ident] = nova
@@ -535,33 +542,6 @@ def recomendar(comp, curadoria, nomes):
         comp["origem_posicao"] = "curada"
 
 
-def notas_dos_augments(comps, curadoria):
-    """Encaixe com as comps fortes, comparado só com augments da mesma raridade, que é como o jogo oferece.
-
-    Vale metade pelas três comps em que ele encaixa melhor e metade por servir em muitas.
-    Uma "nota" escrita na curadoria vence.
-    """
-    forca = {"S": 1.0, "A": 0.8, "B": 0.6}
-    por_raridade = collections.defaultdict(dict)
-    for ident, regra in curadoria["augments"].items():
-        if generico(regra):
-            continue
-        valores = sorted((forca.get(c["nota"], 0.4) * min(p, 6) for c in comps
-                          if (p := pontos(regra, c["perfil"])) is not None and p >= 2), reverse=True)
-        if valores:
-            por_raridade[regra["raridade"]][ident] = sum(valores[:3]) / 3 + 2 * sum(valores) / len(comps)
-    notas = {}
-    for grupo in por_raridade.values():
-        ordem = sorted(grupo, key=lambda i: (-grupo[i], i))
-        for pos, ident in enumerate(ordem):
-            f = pos / len(ordem)
-            notas[ident] = "S" if f < 0.12 else "A" if f < 0.4 else "B" if f < 0.75 else "C"
-    for ident, regra in curadoria["augments"].items():
-        if regra.get("nota"):
-            notas[ident] = regra["nota"]
-    return notas
-
-
 def main():
     arg = argparse.ArgumentParser(description="Gera o meta.json pela API da Riot")
     arg.add_argument("--regioes", default="br1,kr,euw1")
@@ -591,9 +571,8 @@ def main():
     comps = meta["comps"]
     for c in comps:
         recomendar(c, curadoria, nomes)
-    notas = notas_dos_augments(comps, curadoria)
     catalogo = [{"id": ident, "nome": regra["nome"], "raridade": regra["raridade"], "foto": regra["foto"],
-                 "nota": notas.get(ident, ""), "geral": generico(regra), "efeito": regra.get("efeito", "")}
+                 "nota": regra.get("nota", ""), "geral": generico(regra), "efeito": regra.get("efeito", "")}
                 for ident, regra in curadoria["augments"].items()]
     catalogo.sort(key=lambda a: sem_acento(a["nome"]))
     meta.update({"imagens": f"https://ddragon.leagueoflegends.com/cdn/{versao}/img", "augments": catalogo})
