@@ -1,0 +1,4819 @@
+{
+ "versao": 1,
+ "set": 19,
+ "patch": "0.0",
+ "atualizado": "2026-12-22",
+ "origem": "coletor",
+ "imagens": "https://ddragon.leagueoflegends.com/cdn/16.24.1/img",
+ "partidas": 931,
+ "augments": [
+  {
+   "id": "DA_AllThatShimmers",
+   "nome": "Tudo que Brilha",
+   "raridade": "ouro",
+   "nota": "B",
+   "efeito": "Artefato de ouro e Removedor Magnético"
+  },
+  {
+   "id": "DA_TradeSector",
+   "nome": "Setor de Troca",
+   "raridade": "ouro",
+   "nota": "C",
+   "efeito": "1 reroll grátis por rodada e 2 de ouro"
+  },
+  {
+   "id": "DA_SoloPlate",
+   "nome": "Placa Solo",
+   "raridade": "ouro",
+   "nota": "A",
+   "efeito": "Placa Gargolítica, com mais vida se estiver sozinho na fileira"
+  },
+  {
+   "id": "DA_19_RenegadeCirclet",
+   "nome": "Tiara de Renegado",
+   "raridade": "prismatico",
+   "nota": "B",
+   "efeito": "Emblema de Renegado, luvas e Qiyana 2 estrelas"
+  },
+  {
+   "id": "DA_19_RenegadeCrown",
+   "nome": "Coroa do Renegado",
+   "raridade": "prismatico",
+   "nota": "B",
+   "efeito": "Emblema de Renegado, Mão da Justiça e Qiyana"
+  },
+  {
+   "id": "DA_RadiantRelic",
+   "nome": "Relíquias Radiantes",
+   "raridade": "prismatico",
+   "nota": "B",
+   "efeito": "Escolha 1 de 5 itens radiantes"
+  },
+  {
+   "id": "DA_HeroicGrabBag",
+   "nome": "Saco de Brindes Heroico",
+   "raridade": "ouro",
+   "nota": "B",
+   "efeito": "Duplicadores menores e 6 de ouro"
+  },
+  {
+   "id": "DA_Renegade19_HighRolling",
+   "nome": "Atualizações Sortudas",
+   "raridade": "ouro",
+   "nota": "B",
+   "efeito": "Abates de Renegados podem soltar loot; ganha uma Qiyana"
+  },
+  {
+   "id": "DA_Cloning",
+   "nome": "Clonagem",
+   "raridade": "prismatico",
+   "nota": "B",
+   "efeito": "Depois da luta, copia um campeão aleatório do tabuleiro"
+  },
+  {
+   "id": "DA_CarveAPath",
+   "nome": "Abra o Caminho",
+   "raridade": "prata",
+   "nota": "B",
+   "efeito": "Espada G.p.C. agora e mais ao causar dano físico"
+  },
+  {
+   "id": "DA_SwordOverflow",
+   "nome": "Promoção de Espadas",
+   "raridade": "prismatico",
+   "nota": "A",
+   "efeito": "4 Espadas G.p.C."
+  },
+  {
+   "id": "DA_Swordsmith",
+   "nome": "Fabricante de Espadas II",
+   "raridade": "ouro",
+   "nota": "S",
+   "efeito": "2 itens feitos com Espada G.p.C.: um agora, outro depois"
+  },
+  {
+   "id": "DA_SwordSmith1",
+   "nome": "Fabricante de Espadas",
+   "raridade": "prata",
+   "nota": "C",
+   "efeito": "1 item pronto feito com Espada G.p.C."
+  },
+  {
+   "id": "DA_TeamBuilding",
+   "nome": "Trabalho em Equipe",
+   "raridade": "prata",
+   "nota": "C",
+   "efeito": "Duplicadores menores: um agora, outro depois"
+  },
+  {
+   "id": "DA_DeadlierBlades",
+   "nome": "Lâminas Mais Mortais",
+   "raridade": "prismatico",
+   "nota": "C",
+   "efeito": "Lâmina Mortal que ganha AD a cada abate"
+  },
+  {
+   "id": "DA_EpicRolldown",
+   "nome": "Atualização Épica",
+   "raridade": "ouro",
+   "nota": "S",
+   "efeito": "20 rerolls ao chegar no nível 8"
+  },
+  {
+   "id": "DA_FocusedFire",
+   "nome": "Fogo Concentrado",
+   "raridade": "prata",
+   "nota": "B",
+   "efeito": "Time ganha AD, que sobe durante a luta"
+  },
+  {
+   "id": "DA_PartialAscension",
+   "nome": "Ascensão Parcial",
+   "raridade": "prata",
+   "nota": "A",
+   "efeito": "Mais dano depois de 12 segundos de luta"
+  },
+  {
+   "id": "DA_BaronsLair",
+   "nome": "Covil do Barão",
+   "raridade": "prismatico",
+   "nota": "S",
+   "efeito": "Item de tanque e dano do time que cresce na luta"
+  },
+  {
+   "id": "DA_HeartOfSteel",
+   "nome": "Coração de Aço",
+   "raridade": "ouro",
+   "nota": "B",
+   "efeito": "Coração Inabalável que ganha vida durante a luta"
+  },
+  {
+   "id": "DA_Expedition",
+   "nome": "Expedição",
+   "raridade": "prata",
+   "nota": "A",
+   "efeito": "Troca o último campeão do banco por recompensa a cada rodada"
+  },
+  {
+   "id": "DA_19_VirtuososCrown",
+   "nome": "Coroa de Música Clássica",
+   "raridade": "prismatico",
+   "nota": "C",
+   "efeito": "Emblema de Música Clássica, Placa Gargolítica e Nasus"
+  },
+  {
+   "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+   "nome": "Milhares de Cortes",
+   "raridade": "ouro",
+   "nota": "A",
+   "efeito": "Bigorna e ouro conforme os ataques acumulam"
+  },
+  {
+   "id": "DA_CyberneticUplink_Gold",
+   "nome": "Conexão Cibernética",
+   "raridade": "ouro",
+   "nota": "A",
+   "efeito": "Quem tem item ganha vida e regeneração de mana"
+  },
+  {
+   "id": "DA_SeraphimsStaff",
+   "nome": "Cajado de Serafim",
+   "raridade": "ouro",
+   "nota": "A",
+   "efeito": "Cajado do Arcanjo e mais regeneração de mana"
+  },
+  {
+   "id": "DA_PrismaticTicket",
+   "nome": "Bilhete Prismático",
+   "raridade": "prismatico",
+   "nota": "A",
+   "efeito": "Cada reroll tem chance de dar outro grátis"
+  },
+  {
+   "id": "DA_19_OceanSongCirclet",
+   "nome": "Tiara de Pop Praiano",
+   "raridade": "prismatico",
+   "nota": "C",
+   "efeito": "Emblema de Pop Praiano, Luvas do Pugilista e Syndra"
+  },
+  {
+   "id": "DA_BuriedTreasuresIII",
+   "nome": "Tesouros Enterrados III",
+   "raridade": "prismatico",
+   "nota": "S",
+   "efeito": "Componentes agora e nas próximas 6 rodadas"
+  },
+  {
+   "id": "DA_FlowingTears",
+   "nome": "Lágrimas Abundantes",
+   "raridade": "prata",
+   "nota": "S",
+   "efeito": "Lágrima da Deusa agora e mais ao gastar mana"
+  },
+  {
+   "id": "DA_GoldenGamble",
+   "nome": "Aposta em Ouro",
+   "raridade": "prismatico",
+   "nota": "A",
+   "efeito": "2 de ouro e um cara ou coroa por loot"
+  },
+  {
+   "id": "DA_ChampDeliveryPlus",
+   "nome": "Entrega de Campeão+",
+   "raridade": "prata",
+   "nota": "A",
+   "efeito": "3 campeões de custo 3 agora e mais 3 depois"
+  },
+  {
+   "id": "DA_LegionOfThrees",
+   "nome": "Legião de Três",
+   "raridade": "ouro",
+   "nota": "C",
+   "efeito": "Emblema aleatório; campeões de custo 3 ficam mais fortes"
+  },
+  {
+   "id": "DA_19_IllBeatsCirclet",
+   "nome": "Tiara de Illbeats",
+   "raridade": "prismatico",
+   "nota": "S",
+   "efeito": "Emblema de Illbeats, Lágrima da Deusa e Draven"
+  },
+  {
+   "id": "DA_ComebackStory",
+   "nome": "Reviravolta",
+   "raridade": "prismatico",
+   "nota": "C",
+   "efeito": "Time mais forte quanto menos vida você tem"
+  },
+  {
+   "id": "DA_GroupHugII",
+   "nome": "Abraço Coletivo II",
+   "raridade": "ouro",
+   "nota": "C",
+   "efeito": "Aliados vizinhos dão armadura e resistência mágica"
+  },
+  {
+   "id": "DA_CyberneticImplants_Gold",
+   "nome": "Implantes Cibernéticos",
+   "raridade": "ouro",
+   "nota": "A",
+   "efeito": "Quem tem item ganha vida e AD; ganha Espada G.p.C."
+  },
+  {
+   "id": "DA_InfinityProtection",
+   "nome": "Proteção do Infinito",
+   "raridade": "ouro",
+   "nota": "C",
+   "efeito": "5 de ouro e escudos a partir do 3-7"
+  },
+  {
+   "id": "DA_WorldTour",
+   "nome": "Turnê Mundial",
+   "raridade": "prata",
+   "nota": "A",
+   "efeito": "Bigorna de item pronto a cada 7 lutas"
+  },
+  {
+   "id": "DA_PatienceIsAVirtue",
+   "nome": "Quem Espera Sempre Alcança",
+   "raridade": "prata",
+   "nota": "B",
+   "efeito": "5 rerolls, e mais um se não comprar nada na rodada"
+  },
+  {
+   "id": "DA_RollingForDays",
+   "nome": "Troca Sem Fim",
+   "raridade": "prata",
+   "nota": "B",
+   "efeito": "10 rerolls grátis"
+  },
+  {
+   "id": "DA_TwinGuardians",
+   "nome": "Guardiões Gêmeos",
+   "raridade": "prata",
+   "nota": "A",
+   "efeito": "2 aliados da frente ganham escudo"
+  },
+  {
+   "id": "DA_CalculatedLoss",
+   "nome": "Derrota Planejada",
+   "raridade": "ouro",
+   "nota": "C",
+   "efeito": "Ao perder, 2 de ouro e um reroll"
+  },
+  {
+   "id": "DA_CommerceCore",
+   "nome": "Núcleo de Negócios",
+   "raridade": "prismatico",
+   "nota": "A",
+   "efeito": "16 rerolls agora e 3 por rodada"
+  }
+ ],
+ "comps": [
+  {
+   "id": "gwen-ionic-spark",
+   "nome": "Gwen Ionic Spark",
+   "nota": "S",
+   "estilo": "Fast 9, custo 5",
+   "partidas": 67,
+   "media": 3.47,
+   "top1": 26.9,
+   "top4": 80.6,
+   "time": [
+    {
+     "nome": "Gwen",
+     "custo": 5,
+     "foto": "DA_Gwen19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Shyvana",
+     "custo": 4,
+     "foto": "DA_Shyvana19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Jinx",
+     "custo": 4,
+     "foto": "DA_Jinx19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Miss Fortune",
+     "custo": 5,
+     "foto": "DA_MissFortune19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Tibbers",
+     "custo": 3,
+     "foto": "DA_Tibbers19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Aurora",
+     "custo": 4,
+     "foto": "DA_Aurora19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Nunu e Willump",
+     "custo": 5,
+     "foto": "DA_Nunu19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Annie",
+     "custo": 2,
+     "foto": "DA_Annie19.png",
+     "linha": 0,
+     "coluna": 1
+    },
+    {
+     "nome": "Elise",
+     "custo": 1,
+     "foto": "DA_Elise19.png",
+     "linha": 3,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Gwen",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      },
+      {
+       "nome": "Capuz da Morte de Rabadon",
+       "foto": "DA_RabadonsDeathcap.png"
+      }
+     ]
+    },
+    {
+     "quem": "Shyvana",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    },
+    {
+     "quem": "Jinx",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_AllThatShimmers"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_RadiantRelic"
+    }
+   ]
+  },
+  {
+   "id": "kayle-jazz",
+   "nome": "Kayle Jazz",
+   "nota": "S",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 96,
+   "media": 3.74,
+   "top1": 11.5,
+   "top4": 74.0,
+   "time": [
+    {
+     "nome": "Kayle",
+     "custo": 4,
+     "foto": "DA_Kayle19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Yorick",
+     "custo": 4,
+     "foto": "DA_Yorick19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Locke",
+     "custo": 4,
+     "foto": "DA_Locke19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Smeech",
+     "custo": 7,
+     "foto": "DA_Smeech19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Bardo",
+     "custo": 3,
+     "foto": "DA_Bard19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Kayle",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Mangual do Guerreiro",
+       "foto": "DA_StrikersFlail.png"
+      }
+     ]
+    },
+    {
+     "quem": "Yorick",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Juramento do Protetor",
+       "foto": "DA_ProtectorsVow.png"
+      }
+     ]
+    },
+    {
+     "quem": "Locke",
+     "lista": [
+      {
+       "nome": "Luvas do Ladrão",
+       "foto": "DA_ThiefsGloves.png"
+      },
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Sedenta por Sangue",
+       "foto": "DA_Bloodthirster.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_Swordsmith"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    },
+    {
+     "id": "DA_DeadlierBlades"
+    },
+    {
+     "id": "DA_SwordOverflow"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    }
+   ]
+  },
+  {
+   "id": "evelynn-k-da",
+   "nome": "Evelynn K/DA",
+   "nota": "S",
+   "estilo": "Reroll de custo 3",
+   "partidas": 359,
+   "media": 3.74,
+   "top1": 16.7,
+   "top4": 65.5,
+   "time": [
+    {
+     "nome": "Evelynn",
+     "custo": 3,
+     "foto": "DA_Evelynn19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Qiyana",
+     "custo": 2,
+     "foto": "DA_Qiyana19.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Gragas",
+     "custo": 2,
+     "foto": "DA_Gragas19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Ekko",
+     "custo": 3,
+     "foto": "DA_Ekko19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Graves",
+     "custo": 4,
+     "foto": "DA_Graves19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Aurora",
+     "custo": 4,
+     "foto": "DA_Aurora19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Kennen",
+     "custo": 1,
+     "foto": "DA_Kennen19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Evelynn",
+     "lista": [
+      {
+       "nome": "Capuz da Morte de Rabadon",
+       "foto": "DA_RabadonsDeathcap.png"
+      },
+      {
+       "nome": "Dente de Na'Shor",
+       "foto": "DA_NashorsTooth.png"
+      },
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      }
+     ]
+    },
+    {
+     "quem": "Qiyana",
+     "lista": [
+      {
+       "nome": "Mão da Justiça",
+       "foto": "DA_HandOfJustice.png"
+      },
+      {
+       "nome": "Limiar da Noite",
+       "foto": "DA_EdgeOfNight.png"
+      },
+      {
+       "nome": "Lâmina Mortal",
+       "foto": "DA_Deathblade.png"
+      }
+     ]
+    },
+    {
+     "quem": "Gragas",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Proteção Imutável",
+       "foto": "DA_Evenshroud.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_RenegadeCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_19_RenegadeCrown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_ChampDeliveryPlus",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_FlowingTears"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_TeamBuilding"
+    },
+    {
+     "id": "DA_Renegade19_HighRolling",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_LegionOfThrees"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    }
+   ]
+  },
+  {
+   "id": "mel-jazz",
+   "nome": "Mel Jazz",
+   "nota": "S",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 43,
+   "media": 3.77,
+   "top1": 16.3,
+   "top4": 72.1,
+   "time": [
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Kayle",
+     "custo": 4,
+     "foto": "DA_Kayle19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Yorick",
+     "custo": 4,
+     "foto": "DA_Yorick19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Smeech",
+     "custo": 7,
+     "foto": "DA_Smeech19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Locke",
+     "custo": 4,
+     "foto": "DA_Locke19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Bardo",
+     "custo": 3,
+     "foto": "DA_Bard19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 1
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 5
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Mel",
+     "lista": [
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      },
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      }
+     ]
+    },
+    {
+     "quem": "Kayle",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Mangual do Guerreiro",
+       "foto": "DA_StrikersFlail.png"
+      }
+     ]
+    },
+    {
+     "quem": "Yorick",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_RadiantRelic"
+    }
+   ]
+  },
+  {
+   "id": "aurora-k-da",
+   "nome": "Aurora K/DA",
+   "nota": "S",
+   "estilo": "Fast 8, custo 4",
+   "partidas": 40,
+   "media": 3.83,
+   "top1": 15.0,
+   "top4": 75.0,
+   "time": [
+    {
+     "nome": "Aurora",
+     "custo": 4,
+     "foto": "DA_Aurora19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Qiyana",
+     "custo": 2,
+     "foto": "DA_Qiyana19.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Evelynn",
+     "custo": 3,
+     "foto": "DA_Evelynn19.png",
+     "linha": 3,
+     "coluna": 4,
+     "estrelas": 3
+    },
+    {
+     "nome": "Gragas",
+     "custo": 2,
+     "foto": "DA_Gragas19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Ekko",
+     "custo": 3,
+     "foto": "DA_Ekko19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Graves",
+     "custo": 4,
+     "foto": "DA_Graves19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Kennen",
+     "custo": 1,
+     "foto": "DA_Kennen19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Aurora",
+     "lista": [
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      }
+     ]
+    },
+    {
+     "quem": "Qiyana",
+     "lista": [
+      {
+       "nome": "Mão da Justiça",
+       "foto": "DA_HandOfJustice.png"
+      },
+      {
+       "nome": "Limiar da Noite",
+       "foto": "DA_EdgeOfNight.png"
+      },
+      {
+       "nome": "Lâmina Mortal",
+       "foto": "DA_Deathblade.png"
+      }
+     ]
+    },
+    {
+     "quem": "Evelynn",
+     "lista": [
+      {
+       "nome": "Mão da Justiça",
+       "foto": "DA_HandOfJustice.png"
+      },
+      {
+       "nome": "Dente de Na'Shor",
+       "foto": "DA_NashorsTooth.png"
+      },
+      {
+       "nome": "Capuz da Morte de Rabadon",
+       "foto": "DA_RabadonsDeathcap.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_RenegadeCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_19_RenegadeCrown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_Renegade19_HighRolling",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SeraphimsStaff",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    }
+   ]
+  },
+  {
+   "id": "draven-k-da",
+   "nome": "Draven K/DA",
+   "nota": "S",
+   "estilo": "Reroll de custo 3",
+   "partidas": 58,
+   "media": 3.97,
+   "top1": 20.7,
+   "top4": 65.5,
+   "time": [
+    {
+     "nome": "Draven",
+     "custo": 3,
+     "foto": "DA_Draven19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Kai'Sa",
+     "custo": 3,
+     "foto": "DA_Kaisa19.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Braum",
+     "custo": 3,
+     "foto": "DA_Braum19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Amumu",
+     "custo": 3,
+     "foto": "DA_Amumu19.png",
+     "linha": 0,
+     "coluna": 2,
+     "estrelas": 3
+    },
+    {
+     "nome": "Vayne",
+     "custo": 4,
+     "foto": "DA_Vayne19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Twisted Fate",
+     "custo": 5,
+     "foto": "DA_TwistedFate19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Gragas",
+     "custo": 2,
+     "foto": "DA_Gragas19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Illaoi",
+     "custo": 2,
+     "foto": "DA_Illaoi19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Draven",
+     "lista": [
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Kai'Sa",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Fúria do Cráquem",
+       "foto": "DA_KrakensFury.png"
+      },
+      {
+       "nome": "Lâmina do Apostador",
+       "foto": "DA_Artifact_GamblersBlade.png"
+      }
+     ]
+    },
+    {
+     "quem": "Braum",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_ChampDeliveryPlus",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_LegionOfThrees"
+    }
+   ]
+  },
+  {
+   "id": "draven-disparador-elusivo",
+   "nome": "Draven Disparador Elusivo",
+   "nota": "S",
+   "estilo": "Reroll de custo 3",
+   "partidas": 113,
+   "media": 4.03,
+   "top1": 20.4,
+   "top4": 55.8,
+   "time": [
+    {
+     "nome": "Draven",
+     "custo": 3,
+     "foto": "DA_Draven19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Braum",
+     "custo": 3,
+     "foto": "DA_Braum19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Kai'Sa",
+     "custo": 3,
+     "foto": "DA_Kaisa19.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Vayne",
+     "custo": 4,
+     "foto": "DA_Vayne19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Twisted Fate",
+     "custo": 5,
+     "foto": "DA_TwistedFate19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Illaoi",
+     "custo": 2,
+     "foto": "DA_Illaoi19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Draven",
+     "lista": [
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Braum",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      }
+     ]
+    },
+    {
+     "quem": "Kai'Sa",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Fúria do Cráquem",
+       "foto": "DA_KrakensFury.png"
+      },
+      {
+       "nome": "Lâmina do Apostador",
+       "foto": "DA_Artifact_GamblersBlade.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_ChampDeliveryPlus",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_LegionOfThrees"
+    },
+    {
+     "id": "DA_SoloPlate"
+    }
+   ]
+  },
+  {
+   "id": "yuumi-jazz",
+   "nome": "Yuumi Jazz",
+   "nota": "S",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 54,
+   "media": 4.04,
+   "top1": 14.8,
+   "top4": 70.4,
+   "time": [
+    {
+     "nome": "Yuumi",
+     "custo": 4,
+     "foto": "DA_Yuumi19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Jinx",
+     "custo": 4,
+     "foto": "DA_Jinx19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Shyvana",
+     "custo": 4,
+     "foto": "DA_Shyvana19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Smeech",
+     "custo": 7,
+     "foto": "DA_Smeech19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Braum",
+     "custo": 3,
+     "foto": "DA_Braum19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Lucian",
+     "custo": 2,
+     "foto": "DA_Lucian19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Annie",
+     "custo": 2,
+     "foto": "DA_Annie19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Yuumi",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      }
+     ]
+    },
+    {
+     "quem": "Jinx",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Shyvana",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_RadiantRelic"
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_SoloPlate"
+    }
+   ]
+  },
+  {
+   "id": "seraphine-guarda-costas",
+   "nome": "Seraphine Guarda-costas",
+   "nota": "S",
+   "estilo": "Reroll de custo 2",
+   "partidas": 152,
+   "media": 4.08,
+   "top1": 25.0,
+   "top4": 59.9,
+   "time": [
+    {
+     "nome": "Seraphine",
+     "custo": 2,
+     "foto": "DA_Seraphine19_Indie.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Jax",
+     "custo": 2,
+     "foto": "DA_Jax19.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Nasus",
+     "custo": 2,
+     "foto": "DA_Nasus19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Vi",
+     "custo": 5,
+     "foto": "DA_Vi19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Lillia",
+     "custo": 1,
+     "foto": "DA_Lillia19.png",
+     "linha": 0,
+     "coluna": 2,
+     "estrelas": 3
+    },
+    {
+     "nome": "Leona",
+     "custo": 4,
+     "foto": "DA_Leona19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Kennen",
+     "custo": 1,
+     "foto": "DA_Kennen19.png",
+     "linha": 0,
+     "coluna": 1,
+     "estrelas": 3
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 5
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Seraphine",
+     "lista": [
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      }
+     ]
+    },
+    {
+     "quem": "Jax",
+     "lista": [
+      {
+       "nome": "Determinação Titânica",
+       "foto": "DA_TitansResolve.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Sedenta por Sangue",
+       "foto": "DA_Bloodthirster.png"
+      }
+     ]
+    },
+    {
+     "quem": "Nasus",
+     "lista": [
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_TeamBuilding"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_SeraphimsStaff",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    }
+   ]
+  },
+  {
+   "id": "vladimir-musica-classica",
+   "nome": "Vladimir Música Clássica",
+   "nota": "S",
+   "estilo": "Fast 9, custo 5",
+   "partidas": 95,
+   "media": 4.08,
+   "top1": 18.9,
+   "top4": 62.1,
+   "time": [
+    {
+     "nome": "Vladimir",
+     "custo": 5,
+     "foto": "DA_Vladimir19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Thresh",
+     "custo": 4,
+     "foto": "DA_Thresh19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Jhin",
+     "custo": 4,
+     "foto": "DA_Jhin19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Smeech",
+     "custo": 7,
+     "foto": "DA_Smeech19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Nasus",
+     "custo": 2,
+     "foto": "DA_Nasus19.png",
+     "linha": 0,
+     "coluna": 1
+    },
+    {
+     "nome": "Lucian",
+     "custo": 2,
+     "foto": "DA_Lucian19.png",
+     "linha": 3,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Vladimir",
+     "lista": [
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Efeito Azul",
+       "foto": "DA_BlueBuff.png"
+      },
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      }
+     ]
+    },
+    {
+     "quem": "Thresh",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    },
+    {
+     "quem": "Jhin",
+     "lista": [
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      },
+      {
+       "nome": "Lâmina Mortal",
+       "foto": "DA_Deathblade.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_VirtuososCrown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_RadiantRelic"
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_AllThatShimmers"
+    }
+   ]
+  },
+  {
+   "id": "jinx-jazz",
+   "nome": "Jinx Jazz",
+   "nota": "S",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 83,
+   "media": 4.09,
+   "top1": 8.4,
+   "top4": 59.0,
+   "time": [
+    {
+     "nome": "Jinx",
+     "custo": 4,
+     "foto": "DA_Jinx19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Shyvana",
+     "custo": 4,
+     "foto": "DA_Shyvana19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Yuumi",
+     "custo": 4,
+     "foto": "DA_Yuumi19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Smeech",
+     "custo": 7,
+     "foto": "DA_Smeech19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Braum",
+     "custo": 3,
+     "foto": "DA_Braum19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Annie",
+     "custo": 2,
+     "foto": "DA_Annie19.png",
+     "linha": 0,
+     "coluna": 1
+    },
+    {
+     "nome": "Lucian",
+     "custo": 2,
+     "foto": "DA_Lucian19.png",
+     "linha": 3,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Jinx",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Shyvana",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    },
+    {
+     "quem": "Yuumi",
+     "lista": [
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_DeadlierBlades"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_AllThatShimmers"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    }
+   ]
+  },
+  {
+   "id": "yuumi-k-da",
+   "nome": "Yuumi K/DA",
+   "nota": "S",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 248,
+   "media": 4.13,
+   "top1": 17.7,
+   "top4": 58.9,
+   "time": [
+    {
+     "nome": "Yuumi",
+     "custo": 4,
+     "foto": "DA_Yuumi19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Ahri",
+     "custo": 4,
+     "foto": "DA_19_Ahri.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Garen",
+     "custo": 4,
+     "foto": "DA_Garen19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Leona",
+     "custo": 4,
+     "foto": "DA_Leona19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Smeech",
+     "custo": 7,
+     "foto": "DA_Smeech19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 1
+    },
+    {
+     "nome": "Lucian",
+     "custo": 2,
+     "foto": "DA_Lucian19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Illaoi",
+     "custo": 2,
+     "foto": "DA_Illaoi19.png",
+     "linha": 0,
+     "coluna": 5
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Yuumi",
+     "lista": [
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      },
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      }
+     ]
+    },
+    {
+     "quem": "Ahri",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Dente de Na'Shor",
+       "foto": "DA_NashorsTooth.png"
+      }
+     ]
+    },
+    {
+     "quem": "Garen",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Sinal de Sterak",
+       "foto": "DA_SteraksGage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_RadiantRelic"
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_SoloPlate"
+    }
+   ]
+  },
+  {
+   "id": "zeri-acelerado",
+   "nome": "Zeri Acelerado",
+   "nota": "A",
+   "estilo": "Fast 9, custo 5",
+   "partidas": 59,
+   "media": 4.16,
+   "top1": 11.9,
+   "top4": 57.6,
+   "time": [
+    {
+     "nome": "Zeri",
+     "custo": 5,
+     "foto": "DA_Zeri19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Kayle",
+     "custo": 4,
+     "foto": "DA_Kayle19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Yorick",
+     "custo": 4,
+     "foto": "DA_Yorick19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Vi",
+     "custo": 5,
+     "foto": "DA_Vi19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Locke",
+     "custo": 4,
+     "foto": "DA_Locke19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Bardo",
+     "custo": 3,
+     "foto": "DA_Bard19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Zeri",
+     "lista": [
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Kayle",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Capuz da Morte de Rabadon",
+       "foto": "DA_RabadonsDeathcap.png"
+      },
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      }
+     ]
+    },
+    {
+     "quem": "Yorick",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_DeadlierBlades"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    }
+   ]
+  },
+  {
+   "id": "taliyah-pop-praiano",
+   "nome": "Taliyah Pop Praiano",
+   "nota": "A",
+   "estilo": "Fast 9, custo 5",
+   "partidas": 42,
+   "media": 4.17,
+   "top1": 11.9,
+   "top4": 64.3,
+   "time": [
+    {
+     "nome": "Taliyah",
+     "custo": 5,
+     "foto": "DA_Taliyah19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Zac",
+     "custo": 4,
+     "foto": "DA_Zac19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Graves",
+     "custo": 4,
+     "foto": "DA_Graves19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Yuumi",
+     "custo": 4,
+     "foto": "DA_Yuumi19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Pyke",
+     "custo": 5,
+     "foto": "DA_Pyke19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Renekton",
+     "custo": 2,
+     "foto": "DA_Renekton19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Syndra",
+     "custo": 3,
+     "foto": "DA_Syndra19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Illaoi",
+     "custo": 2,
+     "foto": "DA_Illaoi19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Taric",
+     "custo": 1,
+     "foto": "DA_Taric19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Taliyah",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Capuz da Morte de Rabadon",
+       "foto": "DA_RabadonsDeathcap.png"
+      }
+     ]
+    },
+    {
+     "quem": "Zac",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    },
+    {
+     "quem": "Graves",
+     "lista": [
+      {
+       "nome": "Sinal de Sterak",
+       "foto": "DA_SteraksGage.png"
+      },
+      {
+       "nome": "Mão da Justiça",
+       "foto": "DA_HandOfJustice.png"
+      },
+      {
+       "nome": "Mangual do Guerreiro",
+       "foto": "DA_StrikersFlail.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_19_OceanSongCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_AllThatShimmers"
+    }
+   ]
+  },
+  {
+   "id": "kai-sa-disparador-elusivo",
+   "nome": "Kai'Sa Disparador Elusivo",
+   "nota": "A",
+   "estilo": "Reroll de custo 3",
+   "partidas": 48,
+   "media": 4.29,
+   "top1": 14.6,
+   "top4": 54.2,
+   "time": [
+    {
+     "nome": "Kai'Sa",
+     "custo": 3,
+     "foto": "DA_Kaisa19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Draven",
+     "custo": 3,
+     "foto": "DA_Draven19.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Braum",
+     "custo": 3,
+     "foto": "DA_Braum19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Vayne",
+     "custo": 4,
+     "foto": "DA_Vayne19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Twisted Fate",
+     "custo": 5,
+     "foto": "DA_TwistedFate19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Illaoi",
+     "custo": 2,
+     "foto": "DA_Illaoi19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Kai'Sa",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Fúria do Cráquem",
+       "foto": "DA_KrakensFury.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Draven",
+     "lista": [
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Efeito Azul",
+       "foto": "DA_BlueBuff.png"
+      }
+     ]
+    },
+    {
+     "quem": "Braum",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_ChampDeliveryPlus",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_LegionOfThrees"
+    },
+    {
+     "id": "DA_SoloPlate"
+    }
+   ]
+  },
+  {
+   "id": "malzahar-prodigio",
+   "nome": "Malzahar Prodígio",
+   "nota": "B",
+   "estilo": "Reroll de custo 3",
+   "partidas": 44,
+   "media": 4.38,
+   "top1": 18.2,
+   "top4": 52.3,
+   "time": [
+    {
+     "nome": "Malzahar",
+     "custo": 3,
+     "foto": "DA_Malzahar19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Amumu",
+     "custo": 3,
+     "foto": "DA_Amumu19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Alune",
+     "custo": 4,
+     "foto": "DA_Alune19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Ekko",
+     "custo": 3,
+     "foto": "DA_Ekko19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Braum",
+     "custo": 3,
+     "foto": "DA_Braum19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Lux",
+     "custo": 2,
+     "foto": "DA_Lux19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Leona",
+     "custo": 4,
+     "foto": "DA_Leona19.png",
+     "linha": 0,
+     "coluna": 1
+    },
+    {
+     "nome": "Neeko",
+     "custo": 1,
+     "foto": "DA_Neeko19.png",
+     "linha": 3,
+     "coluna": 0
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Malzahar",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Mangual do Guerreiro",
+       "foto": "DA_StrikersFlail.png"
+      },
+      {
+       "nome": "Mata-Gigantes",
+       "foto": "DA_GiantSlayer.png"
+      }
+     ]
+    },
+    {
+     "quem": "Amumu",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Emblema de Prodígio",
+       "foto": "TFT_Emblem_CHANGEME.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      }
+     ]
+    },
+    {
+     "quem": "Alune",
+     "lista": [
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      },
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Elmo Adaptativo",
+       "foto": "DA_AdaptiveHelm.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_ChampDeliveryPlus",
+     "prioridade": true
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_TeamBuilding"
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_LegionOfThrees"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_SoloPlate"
+    }
+   ]
+  },
+  {
+   "id": "jax-guarda-costas",
+   "nome": "Jax Guarda-costas",
+   "nota": "B",
+   "estilo": "Reroll de custo 2",
+   "partidas": 385,
+   "media": 4.43,
+   "top1": 18.4,
+   "top4": 51.9,
+   "time": [
+    {
+     "nome": "Jax",
+     "custo": 2,
+     "foto": "DA_Jax19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Seraphine",
+     "custo": 2,
+     "foto": "DA_Seraphine19_Indie.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Nasus",
+     "custo": 2,
+     "foto": "DA_Nasus19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Vi",
+     "custo": 5,
+     "foto": "DA_Vi19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Lillia",
+     "custo": 1,
+     "foto": "DA_Lillia19.png",
+     "linha": 0,
+     "coluna": 2,
+     "estrelas": 3
+    },
+    {
+     "nome": "Kennen",
+     "custo": 1,
+     "foto": "DA_Kennen19.png",
+     "linha": 0,
+     "coluna": 4,
+     "estrelas": 3
+    },
+    {
+     "nome": "Leona",
+     "custo": 4,
+     "foto": "DA_Leona19.png",
+     "linha": 0,
+     "coluna": 1
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 5
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Jax",
+     "lista": [
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Determinação Titânica",
+       "foto": "DA_TitansResolve.png"
+      },
+      {
+       "nome": "Sedenta por Sangue",
+       "foto": "DA_Bloodthirster.png"
+      }
+     ]
+    },
+    {
+     "quem": "Seraphine",
+     "lista": [
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      },
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      }
+     ]
+    },
+    {
+     "quem": "Nasus",
+     "lista": [
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_TeamBuilding"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    },
+    {
+     "id": "DA_TradeSector"
+    }
+   ]
+  },
+  {
+   "id": "bardo-jazz",
+   "nome": "Bardo Jazz",
+   "nota": "B",
+   "estilo": "Reroll de custo 3",
+   "partidas": 53,
+   "media": 4.43,
+   "top1": 13.2,
+   "top4": 54.7,
+   "time": [
+    {
+     "nome": "Bardo",
+     "custo": 3,
+     "foto": "DA_Bard19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Lucian",
+     "custo": 2,
+     "foto": "DA_Lucian19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Tristana",
+     "custo": 2,
+     "foto": "DA_Tristana19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Ezreal",
+     "custo": 2,
+     "foto": "DA_Ezreal19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Ziggs",
+     "custo": 1,
+     "foto": "DA_Ziggs19.png",
+     "linha": 3,
+     "coluna": 3
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Bardo",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Morellonomicon",
+       "foto": "DA_Morellonomicon.png"
+      }
+     ]
+    },
+    {
+     "quem": "Galio",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Elmo Adaptativo",
+       "foto": "DA_AdaptiveHelm.png"
+      }
+     ]
+    },
+    {
+     "quem": "Lucian",
+     "lista": [
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_ChampDeliveryPlus",
+     "prioridade": true
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_TeamBuilding"
+    },
+    {
+     "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_HeartOfSteel"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_LegionOfThrees"
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    }
+   ]
+  },
+  {
+   "id": "mordekaiser-pentakill",
+   "nome": "Mordekaiser Pentakill",
+   "nota": "B",
+   "estilo": "Fast 9, custo 5",
+   "partidas": 79,
+   "media": 4.44,
+   "top1": 16.5,
+   "top4": 48.1,
+   "time": [
+    {
+     "nome": "Mordekaiser",
+     "custo": 5,
+     "foto": "DA_Mordekaiser19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Yorick",
+     "custo": 4,
+     "foto": "DA_Yorick19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Garen",
+     "custo": 4,
+     "foto": "DA_Garen19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Nidalee",
+     "custo": 5,
+     "foto": "DA_Nidalee19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Kayle",
+     "custo": 4,
+     "foto": "DA_Kayle19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Viego",
+     "custo": 3,
+     "foto": "DA_Viego19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Karthus",
+     "custo": 2,
+     "foto": "DA_Karthus19.png",
+     "linha": 3,
+     "coluna": 3
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Mordekaiser",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Limiar da Noite",
+       "foto": "DA_EdgeOfNight.png"
+      },
+      {
+       "nome": "Sedenta por Sangue",
+       "foto": "DA_Bloodthirster.png"
+      }
+     ]
+    },
+    {
+     "quem": "Yorick",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      }
+     ]
+    },
+    {
+     "quem": "Garen",
+     "lista": [
+      {
+       "nome": "Sinal de Sterak",
+       "foto": "DA_SteraksGage.png"
+      },
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_DeadlierBlades",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_AllThatShimmers"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    }
+   ]
+  },
+  {
+   "id": "aphelios-heartsteel",
+   "nome": "Aphelios Heartsteel",
+   "nota": "B",
+   "estilo": "Fast 9, custo 5",
+   "partidas": 299,
+   "media": 4.47,
+   "top1": 12.7,
+   "top4": 51.5,
+   "time": [
+    {
+     "nome": "Aphelios",
+     "custo": 5,
+     "foto": "DA_Aphelios19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Yone",
+     "custo": 4,
+     "foto": "DA_Yone19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Leona",
+     "custo": 4,
+     "foto": "DA_Leona19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Alune",
+     "custo": 4,
+     "foto": "DA_Alune19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Nunu e Willump",
+     "custo": 5,
+     "foto": "DA_Nunu19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Sett",
+     "custo": 1,
+     "foto": "DA_Sett19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Ezreal",
+     "custo": 2,
+     "foto": "DA_Ezreal19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Kayn",
+     "custo": 1,
+     "foto": "DA_Kayn19.png",
+     "linha": 3,
+     "coluna": 3
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Aphelios",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Fúria do Cráquem",
+       "foto": "DA_KrakensFury.png"
+      }
+     ]
+    },
+    {
+     "quem": "Yone",
+     "lista": [
+      {
+       "nome": "Luvas do Ladrão",
+       "foto": "DA_ThiefsGloves.png"
+      },
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Limiar da Noite",
+       "foto": "DA_EdgeOfNight.png"
+      }
+     ]
+    },
+    {
+     "quem": "K'Sante",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Juramento do Protetor",
+       "foto": "DA_ProtectorsVow.png"
+      },
+      {
+       "nome": "Proteção Imutável",
+       "foto": "DA_Evenshroud.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_DeadlierBlades"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_AllThatShimmers"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    }
+   ]
+  },
+  {
+   "id": "xayah-gu-feng",
+   "nome": "Xayah Gu Feng",
+   "nota": "B",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 89,
+   "media": 4.48,
+   "top1": 14.6,
+   "top4": 46.1,
+   "time": [
+    {
+     "nome": "Xayah",
+     "custo": 4,
+     "foto": "DA_Xayah19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Wukong",
+     "custo": 4,
+     "foto": "DA_Wukong19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Lee Sin",
+     "custo": 5,
+     "foto": "DA_LeeSin19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Janna",
+     "custo": 5,
+     "foto": "DA_Janna19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Leona",
+     "custo": 4,
+     "foto": "DA_Leona19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Miss Fortune",
+     "custo": 5,
+     "foto": "DA_MissFortune19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Alune",
+     "custo": 4,
+     "foto": "DA_Alune19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "K'Sante",
+     "custo": 3,
+     "foto": "DA_KSante19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Lucian",
+     "custo": 2,
+     "foto": "DA_Lucian19.png",
+     "linha": 3,
+     "coluna": 3
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Xayah",
+     "lista": [
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Wukong",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      }
+     ]
+    },
+    {
+     "quem": "Lee Sin",
+     "lista": [
+      {
+       "nome": "Pergaminho da Prece Celestial",
+       "foto": "DA_Heavenscale19_HeavenlyPrayer.png"
+      },
+      {
+       "nome": "Sinal de Sterak",
+       "foto": "DA_SteraksGage.png"
+      },
+      {
+       "nome": "Limiar da Noite",
+       "foto": "DA_EdgeOfNight.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_DeadlierBlades"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_AllThatShimmers"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    }
+   ]
+  },
+  {
+   "id": "draven-illbeats",
+   "nome": "Draven Illbeats",
+   "nota": "B",
+   "estilo": "Reroll de custo 3",
+   "partidas": 186,
+   "media": 4.53,
+   "top1": 19.4,
+   "top4": 48.4,
+   "time": [
+    {
+     "nome": "Draven",
+     "custo": 3,
+     "foto": "DA_Draven19.png",
+     "linha": 3,
+     "coluna": 6,
+     "estrelas": 3
+    },
+    {
+     "nome": "Braum",
+     "custo": 3,
+     "foto": "DA_Braum19.png",
+     "linha": 0,
+     "coluna": 3,
+     "estrelas": 3
+    },
+    {
+     "nome": "Kai'Sa",
+     "custo": 3,
+     "foto": "DA_Kaisa19.png",
+     "linha": 3,
+     "coluna": 5,
+     "estrelas": 3
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Vayne",
+     "custo": 4,
+     "foto": "DA_Vayne19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Illaoi",
+     "custo": 2,
+     "foto": "DA_Illaoi19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Twisted Fate",
+     "custo": 5,
+     "foto": "DA_TwistedFate19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Draven",
+     "lista": [
+      {
+       "nome": "Gume do Infinito",
+       "foto": "DA_InfinityEdge.png"
+      },
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Braum",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    },
+    {
+     "quem": "Kai'Sa",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Emblema de Illbeats",
+       "foto": "DA_IllBeats19_Emblem.png"
+      },
+      {
+       "nome": "Fúria do Cráquem",
+       "foto": "DA_KrakensFury.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_IllBeatsCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CommerceCore",
+     "prioridade": true
+    },
+    {
+     "id": "DA_PrismaticTicket",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Cloning"
+    },
+    {
+     "id": "DA_ChampDeliveryPlus",
+     "prioridade": true
+    },
+    {
+     "id": "DA_RollingForDays"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PatienceIsAVirtue"
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_HeroicGrabBag"
+    },
+    {
+     "id": "DA_LegionOfThrees"
+    },
+    {
+     "id": "DA_SoloPlate"
+    }
+   ]
+  },
+  {
+   "id": "aurora-renegado",
+   "nome": "Aurora Renegado",
+   "nota": "B",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 48,
+   "media": 4.53,
+   "top1": 6.2,
+   "top4": 52.1,
+   "time": [
+    {
+     "nome": "Aurora",
+     "custo": 4,
+     "foto": "DA_Aurora19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Alistar",
+     "custo": 4,
+     "foto": "DA_Alistar19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Pyke",
+     "custo": 5,
+     "foto": "DA_Pyke19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Bardo",
+     "custo": 3,
+     "foto": "DA_Bard19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Locke",
+     "custo": 4,
+     "foto": "DA_Locke19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Mel",
+     "custo": 4,
+     "foto": "DA_Mel19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Galio",
+     "custo": 3,
+     "foto": "DA_Galio19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Aurora",
+     "lista": [
+      {
+       "nome": "Lança de Shojin",
+       "foto": "DA_SpearOfShojin.png"
+      },
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Dente de Na'Shor",
+       "foto": "DA_NashorsTooth.png"
+      }
+     ]
+    },
+    {
+     "quem": "Alistar",
+     "lista": [
+      {
+       "nome": "Juramento do Protetor",
+       "foto": "DA_ProtectorsVow.png"
+      },
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Elmo Adaptativo",
+       "foto": "DA_AdaptiveHelm.png"
+      }
+     ]
+    },
+    {
+     "quem": "Pyke",
+     "lista": [
+      {
+       "nome": "Limiar da Noite",
+       "foto": "DA_EdgeOfNight.png"
+      },
+      {
+       "nome": "Luvas do Ladrão",
+       "foto": "DA_ThiefsGloves.png"
+      },
+      {
+       "nome": "Sedenta por Sangue",
+       "foto": "DA_Bloodthirster.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_RenegadeCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_19_RenegadeCrown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    },
+    {
+     "id": "DA_FlowingTears",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_TwinGuardians"
+    },
+    {
+     "id": "DA_WorldTour"
+    },
+    {
+     "id": "DA_Renegade19_HighRolling",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticUplink_Gold"
+    },
+    {
+     "id": "DA_SeraphimsStaff"
+    }
+   ]
+  },
+  {
+   "id": "kayle-pentakill",
+   "nome": "Kayle Pentakill",
+   "nota": "C",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 100,
+   "media": 4.59,
+   "top1": 11.0,
+   "top4": 47.0,
+   "time": [
+    {
+     "nome": "Kayle",
+     "custo": 4,
+     "foto": "DA_Kayle19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Mordekaiser",
+     "custo": 5,
+     "foto": "DA_Mordekaiser19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Yorick",
+     "custo": 4,
+     "foto": "DA_Yorick19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Garen",
+     "custo": 4,
+     "foto": "DA_Garen19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Locke",
+     "custo": 4,
+     "foto": "DA_Locke19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Viego",
+     "custo": 3,
+     "foto": "DA_Viego19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Karthus",
+     "custo": 2,
+     "foto": "DA_Karthus19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Swain",
+     "custo": 3,
+     "foto": "DA_Swain19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Kayle",
+     "lista": [
+      {
+       "nome": "Manopla Adornada",
+       "foto": "DA_JeweledGauntlet.png"
+      },
+      {
+       "nome": "Cajado do Vazio",
+       "foto": "DA_VoidStaff.png"
+      },
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      }
+     ]
+    },
+    {
+     "quem": "Mordekaiser",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Limiar da Noite",
+       "foto": "DA_EdgeOfNight.png"
+      },
+      {
+       "nome": "Mercúrio",
+       "foto": "DA_Quicksilver.png"
+      }
+     ]
+    },
+    {
+     "quem": "Yorick",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Armadura de Warmog",
+       "foto": "DA_WarmogsArmor.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_Swiftstriker19_DeathByAThousandCuts",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_Swordsmith"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    },
+    {
+     "id": "DA_DeadlierBlades"
+    },
+    {
+     "id": "DA_SwordOverflow"
+    },
+    {
+     "id": "DA_BaronsLair"
+    },
+    {
+     "id": "DA_BuriedTreasuresIII"
+    },
+    {
+     "id": "DA_GoldenGamble"
+    }
+   ]
+  },
+  {
+   "id": "vayne-colosso",
+   "nome": "Vayne Colosso",
+   "nota": "C",
+   "estilo": "Fast 9, custo 4",
+   "partidas": 360,
+   "media": 4.64,
+   "top1": 5.6,
+   "top4": 50.3,
+   "time": [
+    {
+     "nome": "Vayne",
+     "custo": 4,
+     "foto": "DA_Vayne19.png",
+     "linha": 3,
+     "coluna": 6
+    },
+    {
+     "nome": "Zac",
+     "custo": 4,
+     "foto": "DA_Zac19.png",
+     "linha": 0,
+     "coluna": 3
+    },
+    {
+     "nome": "Graves",
+     "custo": 4,
+     "foto": "DA_Graves19.png",
+     "linha": 3,
+     "coluna": 5
+    },
+    {
+     "nome": "Pyke",
+     "custo": 5,
+     "foto": "DA_Pyke19.png",
+     "linha": 3,
+     "coluna": 4
+    },
+    {
+     "nome": "Yorick",
+     "custo": 4,
+     "foto": "DA_Yorick19.png",
+     "linha": 0,
+     "coluna": 2
+    },
+    {
+     "nome": "Twisted Fate",
+     "custo": 5,
+     "foto": "DA_TwistedFate19.png",
+     "linha": 3,
+     "coluna": 0
+    },
+    {
+     "nome": "Gnar",
+     "custo": 1,
+     "foto": "DA_Gnar19.png",
+     "linha": 3,
+     "coluna": 1
+    },
+    {
+     "nome": "Taric",
+     "custo": 1,
+     "foto": "DA_Taric19.png",
+     "linha": 0,
+     "coluna": 4
+    },
+    {
+     "nome": "Olaf",
+     "custo": 1,
+     "foto": "DA_Olaf19.png",
+     "linha": 0,
+     "coluna": 1
+    }
+   ],
+   "origem_posicao": "sugerida",
+   "itens": [
+    {
+     "quem": "Vayne",
+     "lista": [
+      {
+       "nome": "Lâmina da Fúria de Guinsoo",
+       "foto": "DA_GuinsoosRageblade.png"
+      },
+      {
+       "nome": "Fúria do Cráquem",
+       "foto": "DA_KrakensFury.png"
+      },
+      {
+       "nome": "Último Sussurro",
+       "foto": "DA_LastWhisper.png"
+      }
+     ]
+    },
+    {
+     "quem": "Zac",
+     "lista": [
+      {
+       "nome": "Placa Gargolítica",
+       "foto": "DA_GargoyleStoneplate.png"
+      },
+      {
+       "nome": "Semblante Espiritual",
+       "foto": "DA_SpiritVisage.png"
+      },
+      {
+       "nome": "Stemmaguarda",
+       "foto": "DA_Crownguard.png"
+      }
+     ]
+    },
+    {
+     "quem": "Graves",
+     "lista": [
+      {
+       "nome": "Mão da Justiça",
+       "foto": "DA_HandOfJustice.png"
+      },
+      {
+       "nome": "Sinal de Sterak",
+       "foto": "DA_SteraksGage.png"
+      },
+      {
+       "nome": "Lâmina Mortal",
+       "foto": "DA_Deathblade.png"
+      }
+     ]
+    }
+   ],
+   "componentes": [],
+   "dicas": [],
+   "augments": [
+    {
+     "id": "DA_19_OceanSongCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_19_RenegadeCirclet",
+     "prioridade": true
+    },
+    {
+     "id": "DA_19_RenegadeCrown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_DeadlierBlades",
+     "prioridade": true
+    },
+    {
+     "id": "DA_SwordOverflow",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Renegade19_HighRolling",
+     "prioridade": true
+    },
+    {
+     "id": "DA_Swordsmith",
+     "prioridade": true
+    },
+    {
+     "id": "DA_EpicRolldown",
+     "prioridade": true
+    },
+    {
+     "id": "DA_CyberneticImplants_Gold"
+    },
+    {
+     "id": "DA_SoloPlate"
+    },
+    {
+     "id": "DA_CarveAPath"
+    },
+    {
+     "id": "DA_Expedition"
+    },
+    {
+     "id": "DA_FocusedFire"
+    },
+    {
+     "id": "DA_PartialAscension"
+    },
+    {
+     "id": "DA_SwordSmith1"
+    }
+   ]
+  }
+ ]
+}
