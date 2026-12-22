@@ -1,6 +1,14 @@
 name: Gerar app
 
 on:
+  # sozinho, quando alguém roda o coletor na mão e ele termina
+  workflow_run:
+    workflows: ['Coletar dados']
+    types: [completed]
+  # a cada mudança no código do app, para saber se continua compilando
+  push:
+    branches: [main]
+    paths: ['app/**', '*.gradle', '.github/workflows/android.yml']
   workflow_dispatch:
     inputs:
       loja:
@@ -8,28 +16,50 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: write
+
 jobs:
   app:
+    if: >-
+      github.event_name != 'workflow_run' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_dispatch')
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v5
+        with: { ref: main }
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v5
         with: { gradle-version: '8.13' }
 
       - name: Usar os dados do coletor
+        id: dados
         run: |
-          test -f dados/meta.json || { echo "::error::Rode antes o workflow Coletar dados."; exit 1; }
-          mkdir -p app/src/main/assets
-          cp dados/meta.json app/src/main/assets/meta.json
+          if [ -f dados/meta.json ]; then
+            mkdir -p app/src/main/assets
+            cp dados/meta.json app/src/main/assets/meta.json
+            echo "tem=sim" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::Ainda não há dados: rode Coletar dados. O app vai compilar vazio, só para conferir o código."
+          fi
 
       - name: APK de teste
         run: gradle :app:assembleDebug --stacktrace
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: prancheta-teste
           path: app/build/outputs/apk/debug/*.apk
+      - name: Publicar o APK de teste para baixar pelo celular
+        if: steps.dados.outputs.tem == 'sim'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk Prancheta-teste.apk
+          gh release view teste >/dev/null 2>&1 ||
+            gh release create teste --prerelease --title "APK de teste" --notes "Versão de teste gerada pelo GitHub."
+          gh release upload teste Prancheta-teste.apk --clobber
 
       - name: Pacote da Play Store
         if: inputs.loja
@@ -38,12 +68,13 @@ jobs:
           KEYSTORE_SENHA: ${{ secrets.KEYSTORE_SENHA }}
           KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
         run: |
+          test -f dados/meta.json || { echo "::error::Rode antes o workflow Coletar dados."; exit 1; }
           test -n "$KEYSTORE_B64" || { echo "::error::Falta o secret KEYSTORE_B64."; exit 1; }
           echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/loja.jks"
           export KEYSTORE_ARQUIVO="$RUNNER_TEMP/loja.jks"
           gradle :app:bundleRelease --stacktrace
       - if: inputs.loja
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: prancheta-loja
           path: app/build/outputs/bundle/release/*.aab
