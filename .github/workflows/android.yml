@@ -1,0 +1,49 @@
+name: Gerar app
+
+on:
+  workflow_dispatch:
+    inputs:
+      loja:
+        description: 'Gerar também o pacote da Play Store (AAB)'
+        type: boolean
+        default: false
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.13' }
+
+      - name: Usar os dados do coletor
+        run: |
+          test -f dados/meta.json || { echo "::error::Rode antes o workflow Coletar dados."; exit 1; }
+          mkdir -p app/src/main/assets
+          cp dados/meta.json app/src/main/assets/meta.json
+
+      - name: APK de teste
+        run: gradle :app:assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: prancheta-teste
+          path: app/build/outputs/apk/debug/*.apk
+
+      - name: Pacote da Play Store
+        if: inputs.loja
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_B64 }}
+          KEYSTORE_SENHA: ${{ secrets.KEYSTORE_SENHA }}
+          KEYSTORE_ALIAS: ${{ secrets.KEYSTORE_ALIAS }}
+        run: |
+          test -n "$KEYSTORE_B64" || { echo "::error::Falta o secret KEYSTORE_B64."; exit 1; }
+          echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/loja.jks"
+          export KEYSTORE_ARQUIVO="$RUNNER_TEMP/loja.jks"
+          gradle :app:bundleRelease --stacktrace
+      - if: inputs.loja
+        uses: actions/upload-artifact@v4
+        with:
+          name: prancheta-loja
+          path: app/build/outputs/bundle/release/*.aab

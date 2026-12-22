@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Prancheta</string>
+    <!-- Endereço do dados/meta.json publicado. Vazio = usa só os dados que vêm no app.
+         Exemplo: https://raw.githubusercontent.com/USUARIO/REPOSITORIO/main/dados/meta.json -->
+    <string name="url_dados" translatable="false">https://raw.githubusercontent.com/PedroPardal/Prancheta/main/dados/meta.json</string>
+    <string name="aviso_riot" translatable="false">Prancheta isn\'t endorsed by Riot Games and doesn\'t reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</string>
+</resources>

@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'app.prancheta'
+    compileSdk 36
+
+    defaultConfig {
+        // Depois de publicado na Play Store, o applicationId não pode mais mudar.
+        applicationId 'app.prancheta'
+        minSdk 26
+        targetSdk 36
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger())
+        versionName '0.2'
+    }
+
+    signingConfigs {
+        loja {
+            def arquivo = System.getenv('KEYSTORE_ARQUIVO')
+            if (arquivo) {
+                storeFile file(arquivo)
+                storePassword System.getenv('KEYSTORE_SENHA')
+                keyAlias System.getenv('KEYSTORE_ALIAS')
+                keyPassword System.getenv('KEYSTORE_SENHA')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('KEYSTORE_ARQUIVO')) signingConfig signingConfigs.loja
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// Trava: o pacote da loja não sai com os dados de teste.
+tasks.register('conferirDados') {
+    def meta = file('src/main/assets/meta.json')
+    doLast {
+        def origem = new groovy.json.JsonSlurper().parse(meta, 'UTF-8').origem
+        if (origem != 'coletor') {
+            throw new GradleException("meta.json ainda tem dados de ${origem}. Rode coletor/coletar.py e copie dados/meta.json para app/src/main/assets/.")
+        }
+    }
+}
+tasks.matching { it.name == 'bundleRelease' || it.name == 'assembleRelease' }.configureEach {
+    dependsOn 'conferirDados'
+}

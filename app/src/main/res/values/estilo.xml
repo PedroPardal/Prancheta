@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lousa">#FF13201B</color>
+    <style name="Prancheta" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/lousa</item>
+        <item name="android:colorPrimaryDark">@color/lousa</item>
+        <item name="android:navigationBarColor">@color/lousa</item>
+        <item name="android:colorAccent">#FFF5C84B</item>
+    </style>
+</resources>

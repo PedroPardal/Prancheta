@@ -1,0 +1,43 @@
+# Prancheta
+
+Bolha flutuante para Android com comps e augments de TFT. O jogador ordena as comps por Top 1, Top 4 ou colocação média, escolhe uma e vê o tabuleiro, os augments e os itens dela por cima do jogo.
+
+## Pastas
+
+- `app/`: o app, em Java, sem bibliotecas externas.
+- `coletor/coletar.py`: gera `dados/meta.json` com partidas da API oficial da Riot.
+- `coletor/curadoria.json`: regras de augments e ajustes feitos na mão.
+- `.github/workflows/`: gera o app e roda o coletor pelo GitHub.
+- `loja/icone-512.png`: ícone para a Play Store.
+
+## De onde vem cada dado
+
+| Dado | Origem |
+|---|---|
+| Comps, itens, nota, Top 1, Top 4 e colocação média | Partidas ranqueadas de Challenger a Mestre (API da Riot) |
+| Nomes em português e fotos | Data Dragon, da Riot. O app baixa cada foto uma vez e guarda no celular |
+| Posicionamento | Sugerido pela função de cada campeão, ou escolhido na mão em `curadoria.json`: a API da Riot não informa a posição das unidades |
+| Augments de cada comp | Regras de `curadoria.json`: a API da Riot não informa augments |
+
+O `app/src/main/assets/meta.json` que vem no zip (e não vai para o GitHub) tem **dados de teste**, com números e posicionamentos do MetaTFT e augments de TFT Academy e TFTAnalytics. Não publique com ele. O pacote da loja se recusa a compilar enquanto o arquivo estiver marcado como teste.
+
+## Antes de publicar
+
+1. Registre o app em https://developer.riotgames.com e peça a chave. A chave de desenvolvimento serve para testar, mas vence em 24 horas.
+2. No GitHub, crie o secret `RIOT_KEY` e rode **Coletar dados**. Com a chave pessoal, ligue o agendamento em `coletor.yml`.
+3. Revise `curadoria.json` com a sua opinião sobre os augments e, nas comps principais, preencha `posicoes`. Ele só tem os 43 dos dados de teste, e o set tem centenas.
+4. O app baixa os dados do endereço em `url_dados` (`app/src/main/res/values/strings.xml`), que já aponta para o `dados/meta.json` deste repositório. Se mudar o nome do repositório, troque lá também.
+5. Crie a chave de assinatura, guarde uma cópia e cadastre `KEYSTORE_B64`, `KEYSTORE_SENHA` e `KEYSTORE_ALIAS`. Rode **Gerar app** marcando a opção da loja.
+6. No Play Console, declare o serviço em primeiro plano do tipo `specialUse` (o texto está no manifesto) e publique uma política de privacidade.
+
+## O que não pode entrar no app
+
+Regras da Riot para produtos de TFT (https://developer.riotgames.com/docs/tft):
+
+- Ler a tela, a memória ou o estado da partida.
+- Sugerir jogada com base no que está acontecendo na partida.
+- Mostrar o que os adversários estão jogando.
+
+## Mudar de set
+
+Atualize `set` e os augments em `curadoria.json`. O coletor avisa quando um augment ou trait deixou de existir.

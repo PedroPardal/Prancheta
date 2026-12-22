@@ -1,0 +1,29 @@
+name: Coletar dados
+
+on:
+  workflow_dispatch:
+  # Tire o # das duas linhas abaixo quando tiver a chave pessoal da Riot (a de desenvolvimento vence em 24 h).
+  # schedule:
+  #   - cron: '17 9 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Baixar partidas e gerar o meta.json
+        env:
+          RIOT_KEY: ${{ secrets.RIOT_KEY }}
+        run: python coletor/coletar.py
+      - name: Salvar no repositório
+        run: |
+          git config user.name "coletor"
+          git config user.email "coletor@users.noreply.github.com"
+          git add dados/meta.json
+          git diff --cached --quiet || { git commit -m "Atualiza dados do meta"; git push; }

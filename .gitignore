@@ -1,0 +1,8 @@
+.gradle/
+build/
+*.jks
+*.keystore
+local.properties
+__pycache__/
+# dados de teste, tirados de outros sites: não vão para o repositório público
+app/src/main/assets/meta.json
