@@ -30,6 +30,8 @@ REGIAO = {"br1": "americas", "na1": "americas", "la1": "americas", "la2": "ameri
           "euw1": "europe", "eun1": "europe", "tr1": "europe", "kr": "asia", "jp1": "asia"}
 RANQUEADA = 1100
 RIOT_BASE = os.environ.get("RIOT_BASE", "https://{host}.api.riotgames.com")
+# sem identificação, o servidor da Riot recusa o pedido (erro 1010) antes mesmo de olhar a chave
+QUEM_SOMOS = "Prancheta/0.2 (+https://github.com/PedroPardal/Prancheta)"
 DDRAGON = os.environ.get("DDRAGON_BASE", "https://ddragon.leagueoflegends.com")
 
 # itens que mostram o papel do campeão (comparados pelo fim do id, que não muda com o set)
@@ -76,6 +78,8 @@ def conferir_chave(riot, regiao):
         except ChaveRecusada as e:
             erros[nome] = str(e)
             print(f"Chave: {nome} recusado. {e}", file=sys.stderr)
+    if any("1010" in e for e in erros.values()):
+        sys.exit("O servidor da Riot barrou o coletor antes de olhar a chave (erro 1010). A chave não é o problema.")
     if len(erros) == len(testes):
         sys.exit("A Riot recusou a chave em tudo: ela venceu, foi trocada por outra ou foi colada errada. "
                  "Gere uma nova em developer.riotgames.com e atualize o segredo RIOT_KEY.")
@@ -113,7 +117,7 @@ class Riot:
             with self.travas[host]:
                 self._esperar(host)
             try:
-                req = urllib.request.Request(url, headers={"X-Riot-Token": self.chave})
+                req = urllib.request.Request(url, headers={"X-Riot-Token": self.chave, "User-Agent": QUEM_SOMOS})
                 with urllib.request.urlopen(req, timeout=20) as r:
                     return json.load(r)
             except urllib.error.HTTPError as e:
