@@ -210,6 +210,9 @@ def so_do_patch_atual(partidas):
 
     atual = max((p.get("tft_set_number", 0), patch(p)) for p in ranqueadas)
     escolhidas = [p for p in ranqueadas if (p.get("tft_set_number", 0), patch(p)) == atual]
+    if atual[1] == (0, 0):
+        print(f"AVISO: a API não disse o patch (game_version = {escolhidas[0].get('game_version')!r}).", file=sys.stderr)
+        return escolhidas, atual[0], ""
     return escolhidas, atual[0], "%d.%d" % atual[1]
 
 
@@ -243,6 +246,22 @@ def agrupar(partidas):
     return grupos
 
 
+def juntar_parecidas(grupos):
+    """Junta grupos com quase o mesmo time: o carregador e a trait mudam, mas a comp é uma só."""
+    juntas = []
+    for chave, times in sorted(grupos.items(), key=lambda g: (-len(g[1]), g[0])):
+        if len(times) < 5:
+            continue
+        presenca = collections.Counter(i for t in times for i in {u["character_id"] for u in t["units"]})
+        nucleo = {i for i, _ in presenca.most_common(8)}
+        parecida = max(juntas, key=lambda j: len(j[1] & nucleo) / len(j[1] | nucleo), default=None)
+        if parecida and len(parecida[1] & nucleo) / len(parecida[1] | nucleo) >= 0.7:
+            parecida[2].extend(times)
+        else:
+            juntas.append((chave, nucleo, list(times)))  # o maior grupo dá o nome
+    return {chave: times for chave, _, times in juntas}
+
+
 def tabuleiro(base, carry, itens, linha_de_frente):
     """Sugere as casas pela função de cada um: a API da Riot não informa a posição das unidades."""
     frente = [i for i in base if i != carry and (
@@ -256,8 +275,10 @@ def tabuleiro(base, carry, itens, linha_de_frente):
     return casas
 
 
-def nota(media):
-    return "S" if media <= 4.15 else "A" if media <= 4.35 else "B" if media <= 4.55 else "C"
+def nota(posicao, total):
+    """Pela posição na lista: sempre há poucas S, mesmo quando todas as comps vão bem."""
+    f = posicao / total
+    return "S" if f < 0.15 else "A" if f < 0.45 else "B" if f < 0.8 else "C"
 
 
 def custo_de(ident, nomes, unidade=None):
@@ -326,7 +347,7 @@ def resumir(chave, times, nomes, linha_de_frente):
     if trait:
         nome += " " + nome_de("trait", trait, nomes)
     return {
-        "id": sem_acento(nome), "nome": nome, "nota": nota(media), "estilo": texto,
+        "id": sem_acento(nome), "nome": nome, "nota": "", "estilo": texto,
         "partidas": n, "media": round(media, 2),
         "top1": round(100 * sum(t["placement"] == 1 for t in times) / n, 1),
         "top4": round(100 * sum(t["placement"] <= 4 for t in times) / n, 1),
@@ -419,10 +440,10 @@ def notas_dos_augments(comps, curadoria):
 def main():
     arg = argparse.ArgumentParser(description="Gera o meta.json pela API da Riot")
     arg.add_argument("--regioes", default="br1,kr,euw1")
-    arg.add_argument("--jogadores", type=int, default=60, help="por região")
+    arg.add_argument("--jogadores", type=int, default=120, help="por região")
     arg.add_argument("--por-jogador", type=int, default=10, help="partidas por jogador")
-    arg.add_argument("--dias", type=int, default=5)
-    arg.add_argument("--minimo", type=int, default=40, help="times para a comp entrar")
+    arg.add_argument("--dias", type=int, default=4)
+    arg.add_argument("--minimo", type=int, default=60, help="times para a comp entrar")
     arg.add_argument("--maximo", type=int, default=25, help="comps no arquivo")
     arg.add_argument("--saida", default=str(AQUI.parent / "dados" / "meta.json"))
     op = arg.parse_args()
@@ -452,7 +473,7 @@ def main():
         print(f"AVISO: a curadoria é do set {curadoria['set']} e as partidas são do set {numero_set}. "
               "Revise coletor/curadoria.json.", file=sys.stderr)
 
-    grupos = {k: v for k, v in agrupar(partidas).items() if len(v) >= op.minimo}
+    grupos = {k: v for k, v in juntar_parecidas(agrupar(partidas)).items() if len(v) >= op.minimo}
     if not grupos:
         sys.exit(f"Só {len(partidas)} partidas do patch atual: nenhuma comp chegou a {op.minimo} times. "
                  "O arquivo antigo foi mantido.")
@@ -460,7 +481,9 @@ def main():
     comps = sorted((resumir(k, v, nomes, frente) for k, v in grupos.items()),
                    key=lambda c: c["media"])[:op.maximo]
     vistos = collections.Counter()
-    for c in comps:  # ids não podem se repetir
+    for posicao, c in enumerate(comps):
+        c["nota"] = nota(posicao, len(comps))
+        # ids não podem se repetir
         vistos[c["id"]] += 1
         if vistos[c["id"]] > 1:
             c["id"] += f"-{vistos[c['id']]}"

@@ -70,6 +70,7 @@ final class Dados {
         double top1 = Double.NaN;  // em %
         double top4 = Double.NaN;  // em %
         double media = Double.NaN; // colocação média
+        int partidas;              // em quantos times os números se baseiam
         String origemPosicao = "";
         List<Unidade> time = new ArrayList<Unidade>();
         List<Itens> itens = new ArrayList<Itens>();
@@ -96,6 +97,7 @@ final class Dados {
     String patch = "";
     String atualizado = "";
     String origem = "";
+    int partidas;
     private String imagens = "";
     final List<Comp> comps = new ArrayList<Comp>();
     final Map<String, Augment> augments = new LinkedHashMap<String, Augment>();
@@ -176,6 +178,7 @@ final class Dados {
         d.patch = raiz.optString("patch", "");
         d.atualizado = raiz.optString("atualizado", "");
         d.origem = raiz.optString("origem", "");
+        d.partidas = raiz.optInt("partidas");
         String base = raiz.optString("imagens", "");
         if (base.startsWith(SERVIDOR_FOTOS)) d.imagens = base;
 
@@ -207,6 +210,7 @@ final class Dados {
         c.top1 = o.optDouble("top1", Double.NaN);
         c.top4 = o.optDouble("top4", Double.NaN);
         c.media = o.optDouble("media", Double.NaN);
+        c.partidas = o.optInt("partidas");
         c.origemPosicao = o.optString("origem_posicao", "");
 
         JSONArray time = o.optJSONArray("time");

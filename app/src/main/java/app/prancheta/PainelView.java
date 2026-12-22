@@ -291,7 +291,9 @@ final class PainelView extends LinearLayout {
         nome.setTypeface(Ui.TITULO);
         Ui.umaLinha(nome);
         textos.addView(nome);
-        TextView estilo = Ui.texto(c, comp.estilo, 12, Ui.GIZ_FRACO);
+        TextView estilo = Ui.texto(c, comp.partidas > 0
+                ? comp.estilo + ", visto em " + comp.partidas + " times"
+                : comp.estilo, 12, Ui.GIZ_FRACO);
         estilo.setPadding(0, Ui.dp(c, 2), 0, 0);
         Ui.umaLinha(estilo);
         textos.addView(estilo);

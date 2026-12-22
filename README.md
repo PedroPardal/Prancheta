@@ -38,6 +38,10 @@ Regras da Riot para produtos de TFT (https://developer.riotgames.com/docs/tft):
 - Sugerir jogada com base no que está acontecendo na partida.
 - Mostrar o que os adversários estão jogando.
 
+## Notas
+
+A nota vem da posição da comp na lista por colocação média: as 15% melhores são S. Comps com pelo menos 70% do mesmo time são juntadas.
+
 ## Mudar de set
 
 Atualize `set` e os augments em `curadoria.json`. O coletor avisa quando um augment ou trait deixou de existir.

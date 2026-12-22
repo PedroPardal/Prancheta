@@ -178,7 +178,9 @@ public final class MainActivity extends Activity {
         if (data.length() >= 10) {
             data = data.substring(8, 10) + "/" + data.substring(5, 7) + "/" + data.substring(0, 4);
         }
-        String s = "Set " + d.set + ", patch " + d.patch + ". Dados de " + data + ".";
+        String s = "Set " + d.set + (d.patch.isEmpty() ? "" : ", patch " + d.patch)
+                + ". Dados de " + data
+                + (d.partidas > 0 ? ", de " + d.partidas + " partidas ranqueadas." : ".");
         return d.deTeste() ? s + "\nVersão de teste: não use estes dados para publicar." : s;
     }
 
