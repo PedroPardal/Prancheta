@@ -31,7 +31,7 @@
   "DA_BaronsLair": {"raridade": "prismatico", "efeito": "Item de tanque e dano do time que cresce na luta", "geral": 2},
   "DA_HeartOfSteel": {"raridade": "ouro", "efeito": "Coração Inabalável que ganha vida durante a luta", "itens": [ "SteadfastHeart" ]},
   "DA_Expedition": {"raridade": "prata", "efeito": "Troca o último campeão do banco por recompensa a cada rodada", "estilo": [ "fast8", "fast9" ]},
-  "DA_19_VirtuososCrown": {"raridade": "prismatico", "efeito": "Emblema de Música Clássica, Placa Gargolítica e Nasus", "trait": "Classical19"},
+  "DA_19_VirtuososCrown": {"raridade": "prismatico", "efeito": "Emblema de Música Clássica, Placa Gargolítica e Nasus", "trait": "Virtuosos19"},
   "DA_Swiftstriker19_DeathByAThousandCuts": {"raridade": "ouro", "efeito": "Bigorna e ouro conforme os ataques acumulam", "trait": "Swiftstriker19"},
   "DA_CyberneticUplink_Gold": {"raridade": "ouro", "efeito": "Quem tem item ganha vida e regeneração de mana", "dano": "ap", "geral": 1},
   "DA_SeraphimsStaff": {"raridade": "ouro", "efeito": "Cajado do Arcanjo e mais regeneração de mana", "dano": "ap", "itens": [ "ArchangelsStaff" ]},
