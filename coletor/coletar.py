@@ -60,6 +60,29 @@ def sem_acento(s):
 
 # ---------- rede ----------
 
+class ChaveRecusada(Exception):
+    pass
+
+
+def conferir_chave(riot, regiao):
+    """Para antes de começar, dizendo se o problema é a chave ou o acesso ao TFT."""
+    testes = {"geral": "/lol/status/v4/platform-data", "TFT": "/tft/status/v1/platform-data",
+              "ranking do TFT": "/tft/league/v1/challenger"}
+    erros = {}
+    for nome, caminho in testes.items():
+        try:
+            riot.pedir(regiao, caminho, **({"queue": "RANKED_TFT"} if "league" in caminho else {}))
+            print(f"Chave: {nome} ok", file=sys.stderr)
+        except ChaveRecusada as e:
+            erros[nome] = str(e)
+            print(f"Chave: {nome} recusado. {e}", file=sys.stderr)
+    if len(erros) == len(testes):
+        sys.exit("A Riot recusou a chave em tudo: ela venceu, foi trocada por outra ou foi colada errada. "
+                 "Gere uma nova em developer.riotgames.com e atualize o segredo RIOT_KEY.")
+    if "ranking do TFT" in erros:
+        sys.exit("A chave é válida, mas não tem acesso ao ranking do TFT.")
+
+
 class Riot:
     """Cliente com os limites da chave pessoal: 20 por segundo e 100 a cada 2 minutos."""
 
@@ -95,8 +118,8 @@ class Riot:
                     return json.load(r)
             except urllib.error.HTTPError as e:
                 if e.code in (401, 403):
-                    sys.exit(f"A Riot recusou a chave (erro {e.code}). Confira RIOT_KEY: "
-                             "a chave de desenvolvimento vence em 24 horas.")
+                    raise ChaveRecusada(f"erro {e.code} em {host}{caminho.split('/by-puuid')[0]}: "
+                                        + e.read(300).decode("utf-8", "replace"))
                 if e.code == 404:
                     return None
                 if e.code == 429:
@@ -415,8 +438,11 @@ def main():
             print(f"AVISO: {ident} não existe na Data Dragon {versao}: ficou de fora.", file=sys.stderr)
             del curadoria["augments"][ident]
         elif regra.get("trait") and not any(t.endswith(regra["trait"].lower()) for t in nomes["trait"]):
-            print(f"AVISO: {ident} usa a trait {regra['trait']}, que não existe. Corrija na curadoria.", file=sys.stderr)
-    brutas = baixar_partidas(Riot(chave), regioes, op.jogadores, op.por_jogador, op.dias)
+            print(f"AVISO: {ident} usa a trait {regra['trait']}, que não existe. Corrija na curadoria. "
+                  f"Traits: {', '.join(sorted({v['id'] for v in nomes['trait'].values() if '19' in v['id']}))}", file=sys.stderr)
+    riot = Riot(chave.strip())
+    conferir_chave(riot, regioes[0])
+    brutas = baixar_partidas(riot, regioes, op.jogadores, op.por_jogador, op.dias)
     partidas, numero_set, patch = so_do_patch_atual(brutas)
     if curadoria.get("set") and numero_set and curadoria["set"] != numero_set:
         print(f"AVISO: a curadoria é do set {curadoria['set']} e as partidas são do set {numero_set}. "
@@ -459,4 +485,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except ChaveRecusada as erro:
+        sys.exit(f"A Riot parou de aceitar a chave no meio da coleta. {erro}")
